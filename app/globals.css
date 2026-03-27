@@ -1,3 +1,4 @@
+/* // app/globals.css */
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
@@ -279,6 +280,19 @@ main {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ── Spin keyframe (Tailwind v4 doesn't auto-inject this) ── */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin {
+  animation: spin 0.75s linear infinite;
 }
 
 button {

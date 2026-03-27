@@ -1,3 +1,4 @@
+// components/sections/About.tsx
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { Badge } from "@/components/ui/badge";
 

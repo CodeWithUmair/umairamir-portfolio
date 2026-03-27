@@ -1,3 +1,4 @@
+// components/shared/SmoothScroll.tsx
 "use client";
 
 import Lenis from "lenis";

@@ -1,3 +1,4 @@
+// components/sections/CaseStudies.tsx
 "use client";
 
 import { useState } from "react";

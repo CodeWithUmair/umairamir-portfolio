@@ -1,3 +1,4 @@
+// lib/data/skills.ts
 export type SkillCategory = {
   name: string;
   icon: string;

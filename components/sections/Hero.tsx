@@ -168,10 +168,10 @@ export function Hero() {
               Let&apos;s Talk
             </Link>
             <a
-              href="mailto:hello@umairamir.com"
+              href="mailto:codewithumair867@gmail.com"
               className="group inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors ml-1"
             >
-              hello@umairamir.com
+              codewithumair867@gmail.com
               <ArrowUpRight
                 size={13}
                 className="opacity-0 group-hover:opacity-100 transition-opacity"

@@ -1,3 +1,4 @@
+// components/shared/BackToTop.tsx
 "use client";
 
 import { useEffect, useState } from "react";

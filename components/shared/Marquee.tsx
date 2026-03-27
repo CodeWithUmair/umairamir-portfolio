@@ -1,3 +1,4 @@
+// components/shared/Marquee.tsx
 "use client";
 
 import { useRef } from "react";

@@ -1,19 +1,18 @@
+// app/layout.tsx
 import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/shared/SmoothScroll";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
+import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
   title: "Umair Amir — Full-Stack Developer",
   description:
     "Full-stack developer specializing in MERN, Web3, and AI integrations. Building production-grade apps for clients worldwide. Based in Pakistan.",
   metadataBase: new URL("https://umairamir.com"),
-  keywords: [
-    "Full-Stack Developer", "MERN Stack", "Web3 Developer",
-    "Next.js", "React", "Node.js", "Blockchain", "Pakistan",
-  ],
+  keywords: ["Full-Stack Developer", "MERN Stack", "Web3 Developer", "Next.js", "React", "Node.js", "Blockchain", "Pakistan"],
   openGraph: {
     title: "Umair Amir — Full-Stack Developer",
     description: "Full-stack developer specializing in MERN, Web3, and AI integrations.",
@@ -28,9 +27,11 @@ export const metadata: Metadata = {
     description: "Full-stack developer specializing in MERN, Web3, and AI integrations.",
   },
   robots: {
-    index: true, follow: true,
+    index: true,
+    follow: true,
     googleBot: {
-      index: true, follow: true,
+      index: true,
+      follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main>{children}</main>
             <Footer />
           </SmoothScroll>
+          <Toaster position="top-center" toastOptions={{ duration: 5000 }} />
         </ThemeProvider>
       </body>
     </html>

@@ -1,3 +1,4 @@
+// lib/data/caseStudies.ts
 export type CaseStudy = {
   slug: string;
   number: string;

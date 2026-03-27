@@ -1,3 +1,4 @@
+// app/blogs/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";

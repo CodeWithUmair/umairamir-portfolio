@@ -1,3 +1,4 @@
+// components/sections/Experience.tsx
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 
 const experiences = [

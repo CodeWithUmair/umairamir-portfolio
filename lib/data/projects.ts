@@ -1,3 +1,4 @@
+// lib/data/projects.ts
 export type Project = {
   slug: string;
   title: string;

@@ -1,3 +1,4 @@
+// app/blog/what-is-account-abstraction/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
