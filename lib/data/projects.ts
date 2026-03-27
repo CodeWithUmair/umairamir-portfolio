@@ -11,6 +11,8 @@ export type Project = {
   accent: string;
   bgFrom: string;
   bgTo: string;
+  bgFromLight: string;
+  bgToLight: string;
 };
 
 export const projects: Project[] = [
@@ -23,9 +25,11 @@ export const projects: Project[] = [
     featured: true,
     year: "2025",
     type: "B2B Platform",
-    accent: "#4FC3F7",
+    accent: "#0288D1",
     bgFrom: "#0D1B2A",
     bgTo: "#1A2E44",
+    bgFromLight: "#E1F0FA",
+    bgToLight: "#C8E3F5",
   },
   {
     slug: "imdivinity",
@@ -36,9 +40,11 @@ export const projects: Project[] = [
     featured: true,
     year: "2025",
     type: "FinTech / Web3",
-    accent: "#B39DDB",
+    accent: "#7B52AB",
     bgFrom: "#160D2A",
     bgTo: "#2A1645",
+    bgFromLight: "#EDE7F6",
+    bgToLight: "#D8CCF0",
   },
   {
     slug: "devpost-ai",
@@ -49,9 +55,11 @@ export const projects: Project[] = [
     featured: true,
     year: "2025",
     type: "AI SaaS Tool",
-    accent: "#C4FF4D",
+    accent: "#558B2F",
     bgFrom: "#0A1A0D",
     bgTo: "#122010",
+    bgFromLight: "#E8F5E9",
+    bgToLight: "#D0EBD3",
   },
   {
     slug: "bit-stake-property-marketplace-dapp",
@@ -62,9 +70,11 @@ export const projects: Project[] = [
     featured: true,
     year: "2024",
     type: "Web3 / DeFi",
-    accent: "#FFAB40",
+    accent: "#E65100",
     bgFrom: "#1A1200",
     bgTo: "#2A1E00",
+    bgFromLight: "#FFF3E0",
+    bgToLight: "#FFE0B2",
   },
   {
     slug: "decrypted-labs",
@@ -75,9 +85,11 @@ export const projects: Project[] = [
     featured: false,
     year: "2025",
     type: "Corporate Website",
-    accent: "#4DD0E1",
+    accent: "#00838F",
     bgFrom: "#001A1C",
     bgTo: "#002B2E",
+    bgFromLight: "#E0F7FA",
+    bgToLight: "#B2EBF2",
   },
   {
     slug: "chat-note-ai",
@@ -88,9 +100,11 @@ export const projects: Project[] = [
     featured: false,
     year: "2024",
     type: "AI Tool",
-    accent: "#80CBC4",
+    accent: "#00695C",
     bgFrom: "#001A18",
     bgTo: "#002825",
+    bgFromLight: "#E0F2F1",
+    bgToLight: "#B2DFDB",
   },
   {
     slug: "alpha-network",
@@ -101,9 +115,11 @@ export const projects: Project[] = [
     featured: false,
     year: "2024",
     type: "Web Platform",
-    accent: "#F48FB1",
+    accent: "#AD1457",
     bgFrom: "#1A001A",
     bgTo: "#2A0025",
+    bgFromLight: "#FCE4EC",
+    bgToLight: "#F8BBD9",
   },
   {
     slug: "stable-pal",
@@ -114,9 +130,11 @@ export const projects: Project[] = [
     featured: false,
     year: "2024",
     type: "SaaS",
-    accent: "#A5D6A7",
+    accent: "#2E7D32",
     bgFrom: "#001A03",
     bgTo: "#002808",
+    bgFromLight: "#E8F5E9",
+    bgToLight: "#C8E6C9",
   },
   {
     slug: "automation-tool",
@@ -127,9 +145,11 @@ export const projects: Project[] = [
     featured: false,
     year: "2025",
     type: "Automation Tool",
-    accent: "#CE93D8",
+    accent: "#6A1B9A",
     bgFrom: "#1A001A",
     bgTo: "#28002B",
+    bgFromLight: "#F3E5F5",
+    bgToLight: "#E1BEE7",
   },
   {
     slug: "degen-forest",
@@ -140,9 +160,11 @@ export const projects: Project[] = [
     featured: false,
     year: "2023",
     type: "Web3 / NFT",
-    accent: "#69F0AE",
+    accent: "#1B5E20",
     bgFrom: "#001A0A",
     bgTo: "#002812",
+    bgFromLight: "#E8F5E9",
+    bgToLight: "#C8E6C9",
   },
   {
     slug: "nightkids-nft",
@@ -153,9 +175,11 @@ export const projects: Project[] = [
     featured: false,
     year: "2023",
     type: "Web3 / NFT",
-    accent: "#80D8FF",
+    accent: "#01579B",
     bgFrom: "#00101A",
     bgTo: "#00182A",
+    bgFromLight: "#E3F2FD",
+    bgToLight: "#BBDEFB",
   },
   {
     slug: "crypto-on-discounts",
@@ -166,9 +190,11 @@ export const projects: Project[] = [
     featured: false,
     year: "2024",
     type: "DeFi Tool",
-    accent: "#FFD54F",
+    accent: "#F57F17",
     bgFrom: "#1A1000",
     bgTo: "#281A00",
+    bgFromLight: "#FFFDE7",
+    bgToLight: "#FFF9C4",
   },
 ];
 

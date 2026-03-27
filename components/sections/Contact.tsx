@@ -1,40 +1,49 @@
-import { Mail, Github, Linkedin, Twitter, ArrowUpRight } from "lucide-react";
+"use client";
+
+import { Mail, Github, Linkedin, Twitter, ArrowUpRight, Briefcase } from "lucide-react";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 
 const socials = [
   {
     label: "Email",
-    value: "hello@umairamir.com",
-    href: "mailto:hello@umairamir.com",
+    value: "codewithumair867@gmail.com",
+    href: "mailto:codewithumair867@gmail.com",
     icon: Mail,
     description: "Best for project inquiries",
   },
   {
     label: "GitHub",
-    value: "github.com/umairamirdev",
-    href: "https://github.com/umairamirdev",
+    value: "github.com/CodeWithUmair",
+    href: "https://github.com/CodeWithUmair",
     icon: Github,
     description: "See what I'm building",
   },
   {
     label: "LinkedIn",
     value: "linkedin.com/in/umair-amir",
-    href: "https://linkedin.com/in/umair-amir",
+    href: "https://www.linkedin.com/in/umair-amir/",
     icon: Linkedin,
     description: "Connect professionally",
   },
   {
     label: "Twitter / X",
-    value: "@umairamirdev",
-    href: "https://twitter.com/umairamirdev",
+    value: "@Umair__Amir",
+    href: "https://x.com/Umair__Amir",
     icon: Twitter,
     description: "Follow along",
+  },
+  {
+    label: "Upwork",
+    value: "Hire me on Upwork",
+    href: "https://www.upwork.com/freelancers/~01388f266c44797260?viewMode=1",
+    icon: Briefcase,
+    description: "Contract work",
   },
 ];
 
 export function Contact() {
   return (
-    <section id="contact" className="section-pad border-t border-border">
+    <section id="contact" className="section-pad border-t" style={{ borderColor: "var(--color-border)" }}>
       <div className="wrap">
         <div className="grid lg:grid-cols-12 gap-16 items-start">
           {/* Left */}
@@ -43,14 +52,14 @@ export function Contact() {
               <p className="section-label mb-4">Contact</p>
             </AnimatedSection>
             <AnimatedSection delay={0.08}>
-              <h2 className="font-heading font-bold text-3xl md:text-4xl text-foreground leading-tight mb-6">
+              <h2 className="font-heading font-bold text-3xl md:text-4xl leading-tight mb-6" style={{ color: "var(--color-foreground)" }}>
                 Got a project?
                 <br />
                 Let&apos;s get it built.
               </h2>
             </AnimatedSection>
             <AnimatedSection delay={0.14}>
-              <p className="text-muted-foreground leading-relaxed mb-8 max-w-md">
+              <p className="leading-relaxed mb-8 max-w-md" style={{ color: "var(--color-muted-foreground)" }}>
                 I&apos;m open to new client work, remote roles, and interesting
                 long-term collaborations. Send me a message with what you&apos;re working
                 on and I&apos;ll get back within 24 hours.
@@ -58,8 +67,9 @@ export function Contact() {
             </AnimatedSection>
             <AnimatedSection delay={0.2}>
               <a
-                href="mailto:hello@umairamir.com"
-                className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-accent text-accent-foreground font-medium text-base hover:bg-accent/90 transition-all duration-200 glow-accent"
+                href="mailto:codewithumair867@gmail.com"
+                className="group inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium text-base transition-all duration-200 glow-accent"
+                style={{ background: "var(--color-accent)", color: "var(--color-accent-foreground)" }}
               >
                 Send me an email
                 <ArrowUpRight
@@ -69,16 +79,18 @@ export function Contact() {
               </a>
             </AnimatedSection>
 
-            {/* Upwork callout */}
             <AnimatedSection delay={0.26}>
-              <div className="mt-8 flex items-center gap-3 text-sm text-muted-foreground">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              <div className="mt-8 flex items-center gap-3 text-sm" style={{ color: "var(--color-muted-foreground)" }}>
+                <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--color-accent)" }} />
                 Also available on{" "}
                 <a
-                  href="https://upwork.com"
+                  href="https://www.upwork.com/freelancers/~01388f266c44797260?viewMode=1"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-foreground hover:text-accent transition-colors"
+                  className="transition-colors font-medium"
+                  style={{ color: "var(--color-foreground)" }}
+                  onMouseEnter={e => (e.currentTarget.style.color = "var(--color-accent)")}
+                  onMouseLeave={e => (e.currentTarget.style.color = "var(--color-foreground)")}
                 >
                   Upwork
                 </a>{" "}
@@ -93,27 +105,36 @@ export function Contact() {
               {socials.map((s, i) => {
                 const Icon = s.icon;
                 return (
-                  <AnimatedSection key={s.label} delay={i * 0.08} direction="right">
+                  <AnimatedSection key={s.label} delay={i * 0.07} direction="right">
                     <a
                       href={s.href}
                       target={s.href.startsWith("mailto") ? undefined : "_blank"}
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-4 p-5 rounded-xl border border-border bg-card hover:bg-card-hover hover:border-border-strong transition-all duration-200"
+                      className="group flex items-center gap-4 p-5 rounded-xl border transition-all duration-200"
+                      style={{ background: "var(--color-card)", borderColor: "var(--color-border)" }}
+                      onMouseEnter={e => {
+                        e.currentTarget.style.background = "var(--color-card-hover)";
+                        e.currentTarget.style.borderColor = "var(--color-border-strong)";
+                      }}
+                      onMouseLeave={e => {
+                        e.currentTarget.style.background = "var(--color-card)";
+                        e.currentTarget.style.borderColor = "var(--color-border)";
+                      }}
                     >
-                      <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground group-hover:text-foreground group-hover:border-border-strong transition-all">
+                      <div
+                        className="w-10 h-10 rounded-full border flex items-center justify-center transition-all"
+                        style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}
+                      >
                         <Icon size={16} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs text-muted-foreground mb-0.5">
-                          {s.label}
-                        </p>
-                        <p className="text-sm text-foreground font-medium truncate">
-                          {s.value}
-                        </p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--color-muted-foreground)" }}>{s.label}</p>
+                        <p className="text-sm font-medium truncate" style={{ color: "var(--color-foreground)" }}>{s.value}</p>
                       </div>
                       <ArrowUpRight
                         size={15}
-                        className="text-muted-foreground group-hover:text-foreground opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        className="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                        style={{ color: "var(--color-muted-foreground)" }}
                       />
                     </a>
                   </AnimatedSection>

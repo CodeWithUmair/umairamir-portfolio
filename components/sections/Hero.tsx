@@ -182,7 +182,7 @@ export function Hero() {
           {/* Social + location row */}
           <motion.div variants={item} className="flex flex-wrap items-center gap-5">
             <a
-              href="https://github.com/umairamirdev"
+              href="https://github.com/CodeWithUmair"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -192,7 +192,7 @@ export function Hero() {
             </a>
             <span className="w-px h-4 bg-border" />
             <a
-              href="https://linkedin.com/in/umair-amir"
+              href="https://www.linkedin.com/in/umair-amir/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"

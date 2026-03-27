@@ -246,7 +246,7 @@ export default async function ProjectPage({ params }: Props) {
               </p>
             </div>
             <a
-              href="mailto:hello@umairamir.com"
+              href="mailto:codewithumair867@gmail.com"
               className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-accent-foreground text-sm font-medium hover:bg-accent/90 transition-all duration-200"
             >
               Get in touch
