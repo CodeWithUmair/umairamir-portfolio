@@ -59,6 +59,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </SmoothScroll>
           <Toaster position="top-center" toastOptions={{ duration: 5000 }} />
         </ThemeProvider>
+
+        <script src="https://ragbot-two.vercel.app/chatbot-embed.js" data-token="6eeb81b2a9943d1ce247e80489b7a528"></script>
       </body>
     </html>
   );
