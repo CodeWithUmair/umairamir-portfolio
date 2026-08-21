@@ -27,13 +27,13 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Umair Amir — Full-Stack Developer",
+  title: "Umair Amir: Full-Stack AI Developer",
   description:
     "Full-stack developer specializing in MERN, Web3, and AI integrations. Building production-grade apps for clients worldwide. Based in Pakistan.",
   metadataBase: new URL("https://umairamir.com"),
   keywords: ["Full-Stack Developer", "MERN Stack", "Web3 Developer", "Next.js", "React", "Node.js", "Blockchain", "Pakistan"],
   openGraph: {
-    title: "Umair Amir — Full-Stack Developer",
+    title: "Umair Amir: Full-Stack AI Developer",
     description: "Full-stack developer specializing in MERN, Web3, and AI integrations.",
     url: "https://umairamir.com",
     siteName: "Umair Amir",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Umair Amir — Full-Stack Developer",
+    title: "Umair Amir: Full-Stack AI Developer",
     description: "Full-stack developer specializing in MERN, Web3, and AI integrations.",
   },
   robots: {
