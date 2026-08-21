@@ -1,14 +1,42 @@
 // lib/data/skills.ts
 export type SkillCategory = {
   name: string;
-  icon: string;
   skills: string[];
 };
 
 export const skillCategories: SkillCategory[] = [
   {
+    name: "AI and Agents",
+    skills: [
+      "OpenAI API",
+      "LangChain",
+      "LangGraph",
+      "RAG",
+      "Vector DBs",
+      "Prompt Engineering",
+      "OAuth Integrations",
+      "LinkedIn API",
+      "GitHub API",
+    ],
+  },
+  {
+    name: "Blockchain",
+    skills: [
+      "Solidity",
+      "Ethereum",
+      "Ethers.js",
+      "Web3.js",
+      "Hardhat",
+      "ERC-20 / ERC-721",
+      "ASA",
+      "Algorand SDK",
+      "Smart Contract Deployment",
+      "Commit-Reveal Schemes",
+      "IPFS",
+    ],
+  },
+  {
     name: "Frontend",
-    icon: "monitor",
     skills: [
       "Next.js",
       "React",
@@ -20,11 +48,17 @@ export const skillCategories: SkillCategory[] = [
       "Lenis",
       "Radix UI",
       "Recharts",
+      "Shopify Liquid",
+      "Shopify Dawn / Horizon",
+      "WordPress",
+      "WPGraphQL",
+      "Prismic",
+      "Headless CMS",
+      "Metafields",
     ],
   },
   {
     name: "Backend",
-    icon: "server",
     skills: [
       "Node.js",
       "Express.js",
@@ -39,48 +73,11 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    name: "Databases",
-    icon: "database",
-    skills: [
-      "MongoDB",
-      "PostgreSQL",
-      "Redis",
-      "Upstash Redis",
-      "Mongoose",
-      "SQL",
-    ],
+    name: "Data",
+    skills: ["MongoDB", "PostgreSQL", "Redis", "Upstash Redis", "Mongoose", "SQL"],
   },
   {
-    name: "Blockchain",
-    icon: "link",
-    skills: [
-      "Solidity",
-      "Ethers.js",
-      "Web3.js",
-      "Hardhat",
-      "ERC-20 / ERC-721",
-      "Algorand SDK",
-      "Smart Contract Deployment",
-      "Commit-Reveal Schemes",
-      "IPFS",
-    ],
-  },
-  {
-    name: "AI & Automation",
-    icon: "zap",
-    skills: [
-      "OpenAI API",
-      "LangChain",
-      "LangGraph",
-      "Prompt Engineering",
-      "OAuth Integrations",
-      "LinkedIn API",
-      "GitHub API",
-    ],
-  },
-  {
-    name: "DevOps & Tools",
-    icon: "settings",
+    name: "Infrastructure",
     skills: [
       "DigitalOcean",
       "Vercel",
@@ -90,19 +87,6 @@ export const skillCategories: SkillCategory[] = [
       "Docker (basics)",
       "Linux CLI",
       "CI/CD",
-    ],
-  },
-  {
-    name: "CMS & E-commerce",
-    icon: "layout",
-    skills: [
-      "Shopify Liquid",
-      "Shopify Dawn / Horizon",
-      "WordPress",
-      "WPGraphQL",
-      "Prismic",
-      "Headless CMS",
-      "Metafields",
     ],
   },
 ];

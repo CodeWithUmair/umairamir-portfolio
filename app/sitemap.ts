@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, lastModified: now, priority: 1 },
     { url: `${base}/about`, lastModified: now, priority: 0.8 },
     { url: `${base}/projects`, lastModified: now, priority: 0.8 },
+    { url: `${base}/case-studies`, lastModified: now, priority: 0.8 },
     { url: `${base}/blogs`, lastModified: now, priority: 0.7 },
     {
       url: `${base}/blog/what-is-account-abstraction`,

@@ -1,13 +1,14 @@
+// components/sections/Contact.tsx
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
   Mail, Github, Linkedin, Twitter, ArrowUpRight,
-  Briefcase, Send,
+  Briefcase, Send, Loader2,
 } from "lucide-react";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
-import { NotifyError, NotifySuccess } from "../shared/Toaster";
+import { NotifyError, NotifySuccess } from "@/components/shared/Toaster";
 
 const socials = [
   { label: "Email", value: "codewithumair867@gmail.com", href: "mailto:codewithumair867@gmail.com", icon: Mail },
@@ -17,13 +18,26 @@ const socials = [
   { label: "Upwork", value: "Hire me on Upwork", href: "https://www.upwork.com/freelancers/~01388f266c44797260?viewMode=1", icon: Briefcase },
 ];
 
-const budgets = ["< $500", "$500–$2k", "$2k–$5k", "$5k–$15k", "$15k+", "Let's discuss"];
+const needOptions = [
+  { label: "AI agents", value: "AI agents" },
+  { label: "RAG pipeline", value: "RAG pipeline" },
+  { label: "RWA / Web3", value: "RWA / Web3" },
+  { label: "Full stack app", value: "Full stack app" },
+  { label: "Full time role", value: "Full time role" },
+];
+
+const budgetOptions = [
+  { label: "Under $2k", value: "Under $2k" },
+  { label: "$2k to $5k", value: "$2k to $5k" },
+  { label: "$5k to $15k", value: "$5k to $15k" },
+  { label: "$15k plus", value: "$15k plus" },
+];
 
 export function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", budget: "", message: "" });
   const [loading, setLoading] = useState(false);
 
-  const set = (k: keyof typeof form) =>
+  const set = (k: "name" | "email" | "message") =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -49,168 +63,113 @@ export function Contact() {
     }
   };
 
-  const inputBase: React.CSSProperties = {
-    width: "100%",
-    background: "var(--color-card)",
-    border: "1px solid var(--color-border)",
-    borderRadius: "12px",
-    padding: "13px 16px",
-    fontSize: "0.9rem",
-    color: "var(--color-foreground)",
-    outline: "none",
-    transition: "border-color 0.2s",
-  };
-
-  const onFocus = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    (e.target.style.borderColor = "var(--color-border-strong)");
-  const onBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    (e.target.style.borderColor = "var(--color-border)");
-
-  const labelStyle: React.CSSProperties = {
-    fontSize: "0.72rem",
-    fontWeight: 600,
-    letterSpacing: "0.1em",
-    textTransform: "uppercase",
-    color: "var(--color-muted-foreground)",
-    display: "block",
-    marginBottom: "8px",
-  };
-
   return (
-    <section id="contact" className="section-pad border-t" style={{ borderColor: "var(--color-border)" }}>
+    <section id="contact" className="section-pad bg-surface border-t-2 border-foreground">
       <div className="wrap">
-        {/* Header */}
-        <div className="mb-14">
-          <AnimatedSection>
-            <p className="section-label mb-3">Contact</p>
-            <h2 className="font-heading font-bold text-3xl md:text-4xl leading-tight" style={{ color: "var(--color-foreground)" }}>
-              Got a project? Let&apos;s get it built.
-            </h2>
-          </AnimatedSection>
+        <AnimatedSection className="max-w-2xl mb-13">
+          <p className="section-label mb-4">Contact</p>
+          <h2 className="text-[clamp(38px,4.2vw,60px)] leading-[1.02] tracking-[-0.03em]">
+            Tell me the problem. I will tell you how I would build it.
+          </h2>
+          <p className="mt-5 text-lg text-foreground/78 leading-relaxed">
+            Hiring for a role or scoping a build, either way you get a
+            straight answer within 24 hours. No sales call needed first.
+          </p>
+        </AnimatedSection>
+
+        <div className="grid lg:grid-cols-[1.2fr_.8fr] gap-8 lg:gap-16 items-start">
+          {/* ── Form ── */}
           <AnimatedSection delay={0.08}>
-            <p className="mt-4 max-w-xl leading-relaxed" style={{ color: "var(--color-muted-foreground)" }}>
-              Fill in the form and I&apos;ll get back to you within 24 hours. Or reach out
-              directly via any of the channels on the right.
-            </p>
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col gap-5 border-2 border-foreground bg-card p-9 shadow-brutal"
+              style={{ borderRadius: "var(--radius-lg)" }}
+            >
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div className="field">
+                  <label>Name</label>
+                  <input className="input" type="text" placeholder="Your name" value={form.name} onChange={set("name")} required />
+                </div>
+                <div className="field">
+                  <label>Email</label>
+                  <input className="input" type="email" placeholder="you@company.com" value={form.email} onChange={set("email")} required />
+                </div>
+              </div>
+
+              <div className="field">
+                <label>What do you need?</label>
+                <SegmentedControl
+                  name="need"
+                  options={needOptions}
+                  value={form.subject}
+                  onChange={(v) => setForm((f) => ({ ...f, subject: v }))}
+                />
+              </div>
+
+              <div className="field">
+                <label>Budget</label>
+                <SegmentedControl
+                  name="budget"
+                  options={budgetOptions}
+                  value={form.budget}
+                  onChange={(v) => setForm((f) => ({ ...f, budget: v }))}
+                />
+              </div>
+
+              <div className="field">
+                <label>The problem</label>
+                <textarea
+                  className="input"
+                  placeholder="What are you trying to build, and what is in the way?"
+                  style={{ minHeight: 130 }}
+                  value={form.message}
+                  onChange={set("message")}
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="btn btn-primary btn-block text-[16.5px]"
+                style={{ padding: "15px 30px" }}
+              >
+                {loading ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
+                {loading ? "Sending…" : "Send it over"}
+              </button>
+            </form>
           </AnimatedSection>
-        </div>
 
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
-          {/* ── LEFT: Form ── */}
-          <div className="lg:col-span-7">
-            <AnimatedSection>
-              <form onSubmit={handleSubmit} className="space-y-5">
-                {/* Name + Email */}
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label style={labelStyle}>Name *</label>
-                    <input type="text" placeholder="Your name" value={form.name} onChange={set("name")} onFocus={onFocus} onBlur={onBlur} required style={inputBase} />
-                  </div>
-                  <div>
-                    <label style={labelStyle}>Email *</label>
-                    <input type="email" placeholder="you@company.com" value={form.email} onChange={set("email")} onFocus={onFocus} onBlur={onBlur} required style={inputBase} />
-                  </div>
-                </div>
+          {/* ── Social links + availability ── */}
+          <AnimatedSection delay={0.14} className="flex flex-col gap-3.5">
+            {socials.map((s) => {
+              const isUpwork = s.label === "Upwork";
+              return (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target={s.href.startsWith("mailto") ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                  className={`group flex items-center justify-between gap-4 border-2 border-foreground p-5 transition-all duration-150 hover:translate-x-0.75 hover:translate-y-0.75 ${isUpwork ? "bg-accent text-accent-foreground shadow-brutal hover:shadow-brutal-sm" : "bg-card text-foreground shadow-brutal-sm hover:shadow-none"
+                    }`}
+                  style={{ borderRadius: "var(--radius-md)" }}
+                >
+                  <span className="min-w-0">
+                    <span className={`block text-xs uppercase tracking-wide font-mono ${isUpwork ? "opacity-80" : "text-foreground/55"}`}>
+                      {s.label}
+                    </span>
+                    <span className="block font-heading text-[17px] font-bold mt-1 truncate">{s.value}</span>
+                  </span>
+                  <ArrowUpRight size={19} className={isUpwork ? "shrink-0" : "shrink-0 text-accent"} />
+                </a>
+              );
+            })}
 
-                {/* Subject */}
-                <div>
-                  <label style={labelStyle}>Subject</label>
-                  <input type="text" placeholder="What's this about?" value={form.subject} onChange={set("subject")} onFocus={onFocus} onBlur={onBlur} style={inputBase} />
-                </div>
-
-                {/* Budget pills */}
-                <div>
-                  <label style={labelStyle}>Budget (optional)</label>
-                  <div className="flex flex-wrap gap-2">
-                    {budgets.map((b) => (
-                      <button
-                        key={b}
-                        type="button"
-                        onClick={() => setForm((f) => ({ ...f, budget: f.budget === b ? "" : b }))}
-                        className="px-4 py-2 rounded-full text-sm transition-all duration-200"
-                        style={{
-                          border: "1px solid",
-                          borderColor: form.budget === b ? "var(--color-accent)" : "var(--color-border)",
-                          background: form.budget === b ? "var(--color-accent)" : "transparent",
-                          color: form.budget === b ? "var(--color-accent-foreground)" : "var(--color-muted-foreground)",
-                          fontWeight: form.budget === b ? 600 : 400,
-                        }}
-                      >
-                        {b}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Message */}
-                <div>
-                  <label style={labelStyle}>Message *</label>
-                  <textarea
-                    rows={5}
-                    placeholder="Tell me about your project — what you're building, what you need, and when you want to start."
-                    value={form.message}
-                    onChange={set("message")}
-                    onFocus={onFocus}
-                    onBlur={onBlur}
-                    required
-                    style={{ ...inputBase, resize: "vertical", minHeight: "130px", lineHeight: "1.6" }}
-                  />
-                </div>
-
-                {/* Submit */}
-                <Button type="submit" size="lg" loading={loading} className="w-full rounded-full font-semibold">
-                  {!loading && <Send size={17} />}
-                  {loading ? "Sending…" : "Send Message"}
-                </Button>
-              </form>
-            </AnimatedSection>
-          </div>
-
-          {/* ── RIGHT: Social cards ── */}
-          <div className="lg:col-span-5">
-            <div className="space-y-2.5">
-              {socials.map((s, i) => {
-                const Icon = s.icon;
-                return (
-                  <AnimatedSection key={s.label} delay={i * 0.07} direction="right">
-                    <a
-                      href={s.href}
-                      target={s.href.startsWith("mailto") ? undefined : "_blank"}
-                      rel="noopener noreferrer"
-                      className="group flex items-center gap-4 p-4 rounded-xl border transition-all duration-200"
-                      style={{ background: "var(--color-card)", borderColor: "var(--color-border)" }}
-                      onMouseEnter={e => { e.currentTarget.style.background = "var(--color-card-hover)"; e.currentTarget.style.borderColor = "var(--color-border-strong)"; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = "var(--color-card)"; e.currentTarget.style.borderColor = "var(--color-border)"; }}
-                    >
-                      <div className="w-9 h-9 rounded-full border flex items-center justify-center shrink-0"
-                        style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}>
-                        <Icon size={15} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-xs mb-0.5" style={{ color: "var(--color-muted-foreground)" }}>{s.label}</p>
-                        <p className="text-sm font-medium truncate" style={{ color: "var(--color-foreground)" }}>{s.value}</p>
-                      </div>
-                      <ArrowUpRight size={14}
-                        className="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
-                        style={{ color: "var(--color-muted-foreground)" }}
-                      />
-                    </a>
-                  </AnimatedSection>
-                );
-              })}
-
-              {/* Availability */}
-              <AnimatedSection delay={0.42}>
-                <div className="mt-4 flex items-center gap-3 px-4 py-3 rounded-xl border"
-                  style={{ borderColor: "var(--color-border)", background: "var(--color-card)" }}>
-                  <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ background: "var(--color-accent)" }} />
-                  <p className="text-sm" style={{ color: "var(--color-muted-foreground)" }}>
-                    Currently available for new projects
-                  </p>
-                </div>
-              </AnimatedSection>
+            <div className="flex items-center gap-2.5 px-6 py-4 text-[14.5px] text-foreground/62">
+              <span className="w-2.25 h-2.25 rounded-full bg-accent animate-pulse" />
+              Replying within 24 hours, Karachi time
             </div>
-          </div>
+          </AnimatedSection>
         </div>
       </div>
     </section>

@@ -1,139 +1,93 @@
+// app/projects/ProjectsClient.tsx
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import { projects } from "@/lib/data/projects";
+import { ArrowLeft } from "lucide-react";
+import { projects, type Project } from "@/lib/data/projects";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { CtaBand } from "@/components/shared/CtaBand";
 
-function useIsDark() {
-    const { theme } = useTheme();
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => setMounted(true), []);
-    if (!mounted) return true;
-    return theme === "dark";
-}
+const GROUP_LABELS: Record<Project["group"], string> = {
+  ai: "AI",
+  blockchain: "Blockchain",
+  web: "Web",
+};
+
+type Filter = "All" | Project["group"];
 
 export default function ProjectsClient() {
-    const isDark = useIsDark();
+  const [filter, setFilter] = useState<Filter>("All");
 
-    return (
-        <div className="pt-28 pb-20">
-            <div className="wrap">
-                <AnimatedSection className="mb-12">
-                    <Link
-                        href="/"
-                        className="inline-flex items-center gap-2 text-sm transition-colors"
-                        style={{ color: "var(--color-muted-foreground)" }}
-                    >
-                        <ArrowLeft size={14} />
-                        Back home
-                    </Link>
-                </AnimatedSection>
+  const groups: Filter[] = ["All", "ai", "blockchain", "web"];
+  const options = groups.map((g) => ({
+    label: g === "All" ? "All" : GROUP_LABELS[g],
+    value: g,
+    count: g === "All" ? projects.length : projects.filter((p) => p.group === g).length,
+  }));
 
-                <AnimatedSection className="mb-14">
-                    <p className="section-label mb-3">All Work</p>
-                    <h1
-                        className="font-heading font-bold text-4xl md:text-5xl leading-tight"
-                        style={{ color: "var(--color-foreground)" }}
-                    >
-                        Every project I&apos;ve shipped.
-                    </h1>
-                    <p
-                        className="mt-4 max-w-xl leading-relaxed"
-                        style={{ color: "var(--color-muted-foreground)" }}
-                    >
-                        {projects.length} projects across Web3, AI tools, SaaS platforms,
-                        and e-commerce. Ranging from solo builds to multi-month client
-                        engagements.
-                    </p>
-                </AnimatedSection>
+  const shown = filter === "All" ? projects : projects.filter((p) => p.group === filter);
 
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {projects.map((project, i) => (
-                        <AnimatedSection key={project.slug} delay={i * 0.06}>
-                            <Link
-                                href={`/project/${project.slug}`}
-                                className="group relative rounded-2xl overflow-hidden border flex flex-col min-h-[220px] p-6 transition-all duration-300"
-                                style={{
-                                    background: `linear-gradient(135deg, ${isDark ? project.bgFrom : project.bgFromLight
-                                        } 0%, ${isDark ? project.bgTo : project.bgToLight} 100%)`,
-                                    borderColor: "var(--color-border)",
-                                    display: "flex",
-                                }}
-                                onMouseEnter={(e) =>
-                                (e.currentTarget.style.borderColor =
-                                    "var(--color-border-strong)")
-                                }
-                                onMouseLeave={(e) =>
-                                    (e.currentTarget.style.borderColor = "var(--color-border)")
-                                }
-                            >
-                                {/* Top row */}
-                                <div className="flex items-start justify-between mb-auto">
-                                    <div className="flex items-center gap-2 flex-wrap">
-                                        <span
-                                            className="text-xs font-medium px-2.5 py-1 rounded-full"
-                                            style={{
-                                                background: `${project.accent}20`,
-                                                color: project.accent,
-                                                border: `1px solid ${project.accent}40`,
-                                            }}
-                                        >
-                                            {project.type}
-                                        </span>
-                                        <span
-                                            className="text-xs"
-                                            style={{ color: "var(--color-muted-foreground)" }}
-                                        >
-                                            {project.year}
-                                        </span>
-                                    </div>
-                                    <span
-                                        className="w-8 h-8 flex items-center justify-center rounded-full border opacity-0 group-hover:opacity-100 transition-all duration-200 shrink-0"
-                                        style={{
-                                            borderColor: "var(--color-border)",
-                                            color: "var(--color-muted-foreground)",
-                                            background: "var(--color-card)",
-                                        }}
-                                    >
-                                        <ArrowUpRight size={13} />
-                                    </span>
-                                </div>
+  return (
+    <div>
+      <div className="wrap" style={{ padding: "clamp(52px,6vw,100px) 0 clamp(32px,4vw,52px)" }}>
+        <AnimatedSection>
+          <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
+            <ArrowLeft size={14} />
+            Back home
+          </Link>
+        </AnimatedSection>
 
-                                {/* Bottom */}
-                                <div className="mt-5">
-                                    <h2
-                                        className="font-heading font-semibold text-lg mb-2"
-                                        style={{ color: "var(--color-foreground)" }}
-                                    >
-                                        {project.title}
-                                    </h2>
-                                    <p
-                                        className="text-sm leading-relaxed mb-4 line-clamp-2"
-                                        style={{ color: "var(--color-muted-foreground)" }}
-                                    >
-                                        {project.description}
-                                    </p>
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {project.tags.slice(0, 3).map((tag) => (
-                                            <span key={tag} className="tag text-[11px] px-2 py-0.5">
-                                                {tag}
-                                            </span>
-                                        ))}
-                                        {project.tags.length > 3 && (
-                                            <span className="tag text-[11px] px-2 py-0.5">
-                                                +{project.tags.length - 3}
-                                            </span>
-                                        )}
-                                    </div>
-                                </div>
-                            </Link>
-                        </AnimatedSection>
-                    ))}
+        <AnimatedSection delay={0.08} className="mt-5.5">
+          <h1 className="font-extrabold text-[clamp(44px,4.8vw,80px)] leading-[0.98] tracking-[-0.035em] max-w-[18ch]">
+            Everything I have shipped.
+          </h1>
+          <p className="mt-6 text-xl leading-relaxed max-w-[60ch] text-foreground/82">
+            AI systems, blockchain platforms and the full stack products
+            around them. Every one of these went to production and stayed
+            there.
+          </p>
+        </AnimatedSection>
+      </div>
+
+      <AnimatedSection delay={0.14} className="wrap pt-2">
+        <SegmentedControl options={options} value={filter} onChange={(v) => setFilter(v as Filter)} name="project-filter" />
+      </AnimatedSection>
+
+      <section className="wrap" style={{ padding: "clamp(32px,4vw,52px) 0 clamp(72px,9vw,128px)" }}>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6.5">
+          {shown.map((project, i) => (
+            <AnimatedSection key={project.slug} delay={Math.min(i, 8) * 0.05}>
+              <Link
+                href={`/project/${project.slug}`}
+                className="card group h-full gap-3.5 p-8"
+              >
+                <div className="flex justify-between items-start gap-3.5">
+                  <span className="tag tag-accent">{project.type}</span>
+                  <span className="text-[13px] text-foreground/52">{project.year}</span>
                 </div>
-            </div>
+                <h3 className="text-[27px] mt-1">{project.title}</h3>
+                <div className="text-[13.5px] font-bold text-accent-2-700">{project.problem}</div>
+                <p className="text-[15px] leading-relaxed text-foreground/78 flex-1">
+                  {project.description}
+                </p>
+                <div className="flex flex-wrap gap-1.75 pt-1">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span key={tag} className="tag tag-neutral">{tag}</span>
+                  ))}
+                </div>
+              </Link>
+            </AnimatedSection>
+          ))}
         </div>
-    );
+      </section>
+
+      <CtaBand
+        title="Want yours on this page next?"
+        secondaryLabel="Read the case studies →"
+        secondaryHref="/case-studies"
+      />
+    </div>
+  );
 }

@@ -1,87 +1,60 @@
 // components/shared/Marquee.tsx
 "use client";
 
-import { useRef } from "react";
+interface MarqueeProps {
+  items: string[];
+  direction?: "left" | "right";
+  tone?: "accent" | "accent-2";
+  durationSec?: number;
+}
 
-const items = [
-  "Next.js",
-  "React",
-  "Node.js",
-  "TypeScript",
-  "MongoDB",
-  "PostgreSQL",
-  "Solidity",
-  "Ethers.js",
-  "Tailwind CSS",
-  "NestJS",
-  "OpenAI",
-  "LangChain",
-  "GSAP",
-  "Framer Motion",
-  "Shopify Liquid",
-  "DigitalOcean",
-  "Vercel",
-  "Hardhat",
-  "Redis",
-  "GraphQL",
-];
-
-// Double for seamless loop
-const doubled = [...items, ...items];
-
-export function Marquee() {
-  const pausedRef = useRef(false);
+export function Marquee({
+  items,
+  direction = "left",
+  tone = "accent",
+  durationSec = 42,
+}: MarqueeProps) {
+  const doubled = [...items, ...items];
+  const dotColor = tone === "accent" ? "var(--color-accent)" : "var(--color-accent-2-600)";
+  const textColor =
+    tone === "accent"
+      ? "color-mix(in srgb, var(--color-foreground) 62%, transparent)"
+      : "color-mix(in srgb, var(--color-accent-2) 62%, transparent)";
 
   return (
-    <div
-      className="relative overflow-hidden py-5 border-y border-border"
-      style={{ background: "var(--color-surface)" }}
-      onMouseEnter={() => (pausedRef.current = true)}
-      onMouseLeave={() => (pausedRef.current = false)}
-    >
-      {/* Fade edges */}
+    <div className="marquee-row" aria-hidden="true">
       <div
-        className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 z-10"
+        className="flex w-max"
         style={{
-          background:
-            "linear-gradient(90deg, var(--color-surface) 0%, transparent 100%)",
+          animation: `${direction === "left" ? "marquee" : "marqueeRev"} ${durationSec}s linear infinite`,
         }}
-      />
-      <div
-        className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 z-10"
-        style={{
-          background:
-            "linear-gradient(270deg, var(--color-surface) 0%, transparent 100%)",
-        }}
-      />
-
-      <div
-        className="flex gap-8 w-max"
-        style={{ animation: "marquee 40s linear infinite" }}
       >
         {doubled.map((item, i) => (
-          <div
+          <span
             key={`${item}-${i}`}
-            className="flex items-center gap-2 shrink-0"
+            className="inline-flex items-center gap-6 px-6 font-heading whitespace-nowrap"
+            style={{ fontSize: 28, color: textColor }}
           >
+            {item}
             <span
-              className="w-1 h-1 rounded-full shrink-0"
-              style={{ background: "var(--color-accent)" }}
+              className="w-1.75 h-1.75 rounded-full shrink-0"
+              style={{ background: dotColor }}
             />
-            <span
-              className="text-sm font-medium whitespace-nowrap"
-              style={{ color: "var(--color-muted-foreground)" }}
-            >
-              {item}
-            </span>
-          </div>
+          </span>
         ))}
       </div>
 
       <style>{`
         @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        @keyframes marqueeRev {
+          from { transform: translateX(-50%); }
+          to { transform: translateX(0); }
+        }
+        .marquee-row:hover > div {
+          animation-play-state: paused;
         }
       `}</style>
     </div>

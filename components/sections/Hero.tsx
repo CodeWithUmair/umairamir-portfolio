@@ -1,254 +1,142 @@
+// components/sections/Hero.tsx
 "use client";
 
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { ArrowRight, Github, Linkedin, ArrowUpRight } from "lucide-react";
+import { AnimatedSection } from "@/components/shared/AnimatedSection";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const ROTATING_WORDS = ["go live", "stay live", "ship fast", "hold up"];
 
-const container: Variants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.11, delayChildren: 0.1 },
-  },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
-};
-
-const fadeIn: Variants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { duration: 0.9, ease: "easeOut", delay: 0.85 } },
-};
-
-function CursorGlow() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const onMove = (e: MouseEvent) => {
-      el.style.left = `${e.clientX}px`;
-      el.style.top = `${e.clientY}px`;
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className="pointer-events-none fixed z-0 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full"
-      style={{
-        background:
-          "radial-gradient(circle, rgba(196,255,77,0.028) 0%, transparent 65%)",
-        transition: "left 0.18s ease-out, top 0.18s ease-out",
-        top: "50%",
-        left: "50%",
-      }}
-    />
-  );
+interface HeroProps {
+  showPortrait?: boolean;
 }
 
-export function Hero() {
+const tiles = [
+  { kicker: "LLMs · Agents", label: "AI & RAG", className: "mt-5 bg-accent text-accent-foreground shadow-brutal" },
+  { kicker: "ETH · BNB · Algorand", label: "RWA / Web3", className: "bg-foreground text-background shadow-brutal-accent" },
+  { kicker: "Next.js · Node", label: "Full Stack", className: "-mt-0.5 bg-accent-200 text-accent-900 shadow-brutal" },
+  { kicker: "Automation · AI", label: "Medical CRM", className: "-mt-5 bg-card text-foreground shadow-brutal" },
+];
+
+export function Hero({ showPortrait = true }: HeroProps) {
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setWordIndex((i) => (i + 1) % ROTATING_WORDS.length);
+    }, 2300);
+    return () => clearInterval(id);
+  }, []);
+
+  const word = ROTATING_WORDS[wordIndex];
+
   return (
-    <section
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden"
-      id="hero"
-    >
-      {/* Subtle cursor glow — desktop only */}
-      <div className="hidden md:block">
-        <CursorGlow />
-      </div>
-
-      {/* Dot grid */}
-      <div className="absolute inset-0 dot-grid opacity-50 pointer-events-none" />
-
-      {/* Static radial glows */}
+    <header id="top" className="relative overflow-hidden">
       <div
-        className="absolute -left-60 top-1/4 w-[700px] h-[700px] rounded-full pointer-events-none"
+        className="wrap relative z-10 grid items-center gap-9 lg:gap-16"
         style={{
-          background:
-            "radial-gradient(circle, rgba(196,255,77,0.045) 0%, transparent 65%)",
+          padding: "clamp(48px,5.5vw,88px) 0 clamp(56px,7vw,108px)",
+          gridTemplateColumns: showPortrait ? "minmax(0,1.05fr) minmax(0,.95fr)" : "minmax(0,1fr)",
         }}
-      />
-      <div
-        className="absolute -right-80 bottom-0 w-[800px] h-[600px] rounded-full pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(79,195,247,0.032) 0%, transparent 65%)",
-        }}
-      />
-
-      <div className="wrap pt-28 pb-16 relative z-10">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="max-w-5xl"
-        >
-          {/* Availability + location pill row */}
-          <motion.div variants={item} className="flex flex-wrap items-center gap-3 mb-8">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-xs text-muted-foreground">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-              Available for new projects
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-card text-xs text-muted-foreground">
-              🇵🇰 Karachi · Remote-first
-            </span>
-          </motion.div>
-
-          {/* Main headline */}
-          <motion.h1
-            variants={item}
-            className="font-heading font-bold leading-[1.06] tracking-tight text-foreground mb-7"
-            style={{ fontSize: "clamp(2.9rem, 6.8vw, 5.8rem)" }}
-          >
-            I build{" "}
-            <span
-              style={{
-                background: "linear-gradient(135deg, #C4FF4D 0%, #8FB82A 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              production-grade
-            </span>
-            <br />
-            web apps that{" "}
-            <em
-              className="not-italic"
-              style={{
-                background:
-                  "linear-gradient(135deg, var(--color-foreground) 0%, var(--color-muted-foreground) 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              actually ship.
-            </em>
-          </motion.h1>
-
-          {/* Subhead */}
-          <motion.p
-            variants={item}
-            className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10 text-balance"
-          >
-            Full-stack developer with 4+ years building MERN apps, Web3 platforms,
-            and AI-powered tools. I work at Decrypted Labs and take on select clients
-            through Upwork. If it needs to be built right — I&apos;m the one to call.
-          </motion.p>
-
-          {/* CTA row */}
-          <motion.div
-            variants={item}
-            className="flex flex-wrap items-center gap-4 mb-14"
-          >
-            <Link
-              href="/#projects"
-              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent text-accent-foreground font-medium text-sm hover:bg-accent/90 transition-all duration-200 shadow-lg shadow-accent/10"
-            >
-              See My Work
-              <ArrowRight
-                size={15}
-                className="group-hover:translate-x-1 transition-transform duration-200"
-              />
-            </Link>
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-border text-foreground font-medium text-sm hover:border-border-strong hover:bg-card transition-all duration-200"
-            >
-              Let&apos;s Talk
-            </Link>
-            <a
-              href="mailto:codewithumair867@gmail.com"
-              className="group inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors ml-1"
-            >
-              codewithumair867@gmail.com
-              <ArrowUpRight
-                size={13}
-                className="opacity-0 group-hover:opacity-100 transition-opacity"
-              />
-            </a>
-          </motion.div>
-
-          {/* Social + location row */}
-          <motion.div variants={item} className="flex flex-wrap items-center gap-5">
-            <a
-              href="https://github.com/CodeWithUmair"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Github size={15} />
-              GitHub
-            </a>
-            <span className="w-px h-4 bg-border" />
-            <a
-              href="https://www.linkedin.com/in/umair-amir/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Linkedin size={15} />
-              LinkedIn
-            </a>
-            <span className="w-px h-4 bg-border" />
-            <a
-              href="https://upwork.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Upwork
-            </a>
-          </motion.div>
-        </motion.div>
-
-        {/* Stats row */}
-        <motion.div
-          variants={fadeIn}
-          initial="hidden"
-          animate="show"
-          className="mt-20 pt-8 border-t border-border grid grid-cols-2 md:grid-cols-4 gap-8"
-        >
-          {[
-            { number: "4+", label: "Years of experience" },
-            { number: "30+", label: "Projects shipped" },
-            { number: "15+", label: "Happy clients" },
-            { number: "3", label: "Core domains" },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <p className="font-heading font-bold text-4xl text-foreground leading-none">
-                {stat.number}
-              </p>
-              <p className="text-sm text-muted-foreground mt-2 leading-snug">
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </motion.div>
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
-        <span className="text-xs text-muted-foreground tracking-[0.18em] uppercase">
-          Scroll
-        </span>
-        <div className="w-px h-10 bg-gradient-to-b from-border to-transparent" />
-      </motion.div>
-    </section>
+        <div className="min-w-0">
+          <AnimatedSection>
+            <span
+              className="inline-flex items-center gap-2 mb-7 text-[12px] font-mono tracking-wide px-3.5 py-1.5"
+              style={{ borderRadius: "var(--radius-full)", border: "1px solid color-mix(in srgb, var(--color-accent) 25%, transparent)", background: "var(--color-accent-200)", color: "var(--color-accent-900)" }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              AI Agents &middot; RAG &middot; RWA &middot; Smart Contracts
+            </span>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.06}>
+            <h1 className="font-heading font-extrabold text-[clamp(44px,5vw,76px)] leading-[0.98] tracking-[-0.035em] m-0">
+              <span className="block">I build software that</span>
+              <span className="block relative whitespace-nowrap" style={{ minHeight: "1.04em" }}>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={word}
+                    initial={{ opacity: 0, y: "0.45em" }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.55, ease: EASE }}
+                    className="inline-block text-accent relative"
+                  >
+                    {word}
+                    <span className="absolute inset-x-0 bottom-2 -z-10 h-3 rounded-sm bg-accent/20" />
+                  </motion.span>
+                </AnimatePresence>
+                .
+              </span>
+            </h1>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.12}>
+            <p className="text-xl leading-[1.58] max-w-[56ch] mt-7.5 text-foreground/84">
+              Four years deep in two hard things: AI systems that do real work,
+              and blockchain platforms that move real money. I have shipped
+              three RWA tokenization platforms across Ethereum, BNB Chain and
+              Algorand, plus AI agents, RAG pipelines and medical CRMs running
+              automation in production.
+            </p>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.18}>
+            <p className="text-lg leading-[1.55] max-w-[52ch] mt-4 text-foreground/70">
+              Bring me the problem everyone else called complicated. I scope
+              it, build it, deploy it, and stay until it works.
+            </p>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.24} className="flex flex-wrap gap-3.5 mt-9">
+            <Link href="/#contact" className="btn btn-primary text-[16px]" style={{ padding: "14px 28px" }}>
+              Hire me for your build
+            </Link>
+            <Link href="/case-studies" className="btn btn-secondary text-[16px]" style={{ padding: "14px 28px" }}>
+              See what I solved
+            </Link>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.3} className="flex flex-wrap items-center gap-2.5 mt-7.5">
+            <span className="text-sm text-muted-foreground">
+              Currently Full Stack and AI Engineer at Decrypted Labs
+            </span>
+            <span className="tag tag-accent">AI Agents</span>
+            <span className="tag tag-accent">RAG</span>
+            <span className="tag tag-neutral">RWA</span>
+            <span className="tag tag-neutral">Smart Contracts</span>
+          </AnimatedSection>
+        </div>
+
+        {showPortrait && (
+          <AnimatedSection delay={0.15} className="relative grid grid-cols-2 gap-4">
+            {tiles.map((tile) => (
+              <div
+                key={tile.label}
+                className={`flex min-h-[148px] flex-col justify-between rounded-[20px] border-2 border-foreground p-5 ${tile.className}`}
+              >
+                <span className="font-mono text-[11px] uppercase tracking-[0.1em] opacity-70">
+                  {tile.kicker}
+                </span>
+                <span className="font-heading text-2xl font-bold leading-none">
+                  {tile.label}
+                </span>
+              </div>
+            ))}
+
+            <div
+              className="absolute -top-4 -right-2.5 flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-3.5 py-2 shadow-brutal-sm"
+              style={{ animation: "floaty 4s ease-in-out infinite" }}
+            >
+              <span className="size-2 rounded-full bg-accent" style={{ animation: "pulsey 1.8s ease-in-out infinite" }} />
+              <span className="text-[13px] font-semibold">Shipping in production</span>
+            </div>
+          </AnimatedSection>
+        )}
+      </div>
+    </header>
   );
 }

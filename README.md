@@ -80,7 +80,7 @@ Edit `lib/data/caseStudies.ts` — add an object following the `CaseStudy` type.
 All colors are defined as CSS custom properties in `app/globals.css` inside the `@theme {}` block. Change them there and they propagate everywhere.
 
 ### Changing fonts
-Update `app/layout.tsx` — swap out `Syne` / `DM_Sans` imports for any Google Font, then update the `--font-heading` and `--font-sans` variables in `globals.css`.
+Update `app/layout.tsx` — swap out `Caprasimo` / `Figtree` imports for any Google Font, then update the `--font-heading` and `--font-sans` variables in `globals.css`.
 
 ## Deployment
 
@@ -92,14 +92,17 @@ npm run build
 npm run start
 ```
 
-## Color Palette
+## Color Palette ("Organic")
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--color-background` | `#07090F` | Page background |
-| `--color-surface` | `#0B0F1A` | Slightly elevated surfaces |
-| `--color-card` | `#0F1522` | Card backgrounds |
-| `--color-foreground` | `#D8E0EF` | Primary text |
-| `--color-muted-foreground` | `#4B5A73` | Secondary text |
-| `--color-accent` | `#C4FF4D` | Brand accent (lime green) |
-| `--color-border` | `rgba(255,255,255,6.5%)` | Subtle borders |
+| `--color-background` | `#f5ead8` | Page background (warm cream) |
+| `--color-surface` | `#ebddc5` | Slightly elevated surfaces |
+| `--color-card` | `#ebddc5` | Card backgrounds |
+| `--color-foreground` | `#201e1d` | Primary text |
+| `--color-muted-foreground` | derived, ~68% of foreground | Secondary text |
+| `--color-accent` | `#c67139` | Brand accent (terracotta) |
+| `--color-accent-2` | `#7a8a5e` | Secondary accent (sage) |
+| `--color-border` | derived, ~16% of foreground | Subtle borders |
+
+Each of `--color-accent`, `--color-accent-2` and neutral also has a 100–900 tonal ramp (e.g. `--color-accent-700`) for tinted fills and text-on-tint.

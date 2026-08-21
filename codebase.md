@@ -1,8 +1,8 @@
 # Frontend Codebase
 
-> Generated: 2026-03-27T02:03:43.010Z
+> Generated: 2026-05-23T08:26:30.815Z
 
-> Total files: 49
+> Total files: 50
 
 
 ## .env
@@ -1096,21 +1096,17 @@ import { Projects } from "@/components/sections/Projects";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { Skills } from "@/components/sections/Skills";
 import { Contact } from "@/components/sections/Contact";
-import { Marquee } from "@/components/shared/Marquee";
-import { BackToTop } from "@/components/shared/BackToTop";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Marquee />
       <About />
       <Experience />
       <Projects />
       <CaseStudies />
       <Skills />
       <Contact />
-      <BackToTop />
     </>
   );
 }
@@ -1382,10 +1378,10 @@ export default async function ProjectPage({ params }: Props) {
 }
 ```
 
-## app/projects/page.tsx
+## app/projects/ProjectsClient.tsx
 
 ```typescriptreact
-// app/projects/page.tsx
+// app/projects/ProjectsClient.tsx
 "use client";
 
 import Link from "next/link";
@@ -1396,102 +1392,152 @@ import { projects } from "@/lib/data/projects";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 
 function useIsDark() {
-  const { theme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return true;
-  return theme === "dark";
+    const { theme } = useTheme();
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+    if (!mounted) return true;
+    return theme === "dark";
 }
 
-export default function ProjectsPage() {
-  const isDark = useIsDark();
+export default function ProjectsClient() {
+    const isDark = useIsDark();
 
-  return (
-    <div className="pt-28 pb-20">
-      <div className="wrap">
-        <AnimatedSection className="mb-12">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm transition-colors"
-            style={{ color: "var(--color-muted-foreground)" }}
-          >
-            <ArrowLeft size={14} />
-            Back home
-          </Link>
-        </AnimatedSection>
-
-        <AnimatedSection className="mb-14">
-          <p className="section-label mb-3">All Work</p>
-          <h1 className="font-heading font-bold text-4xl md:text-5xl leading-tight" style={{ color: "var(--color-foreground)" }}>
-            Every project I&apos;ve shipped.
-          </h1>
-          <p className="mt-4 max-w-xl leading-relaxed" style={{ color: "var(--color-muted-foreground)" }}>
-            {projects.length} projects across Web3, AI tools, SaaS platforms, and
-            e-commerce. Ranging from solo builds to multi-month client engagements.
-          </p>
-        </AnimatedSection>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {projects.map((project, i) => (
-            <AnimatedSection key={project.slug} delay={i * 0.06}>
-              <Link
-                href={`/project/${project.slug}`}
-                className="group relative rounded-2xl overflow-hidden border flex flex-col min-h-[220px] p-6 transition-all duration-300"
-                style={{
-                  background: `linear-gradient(135deg, ${isDark ? project.bgFrom : project.bgFromLight} 0%, ${isDark ? project.bgTo : project.bgToLight} 100%)`,
-                  borderColor: "var(--color-border)",
-                  display: "flex",
-                }}
-                onMouseEnter={e => (e.currentTarget.style.borderColor = "var(--color-border-strong)")}
-                onMouseLeave={e => (e.currentTarget.style.borderColor = "var(--color-border)")}
-              >
-                {/* Top row */}
-                <div className="flex items-start justify-between mb-auto">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span
-                      className="text-xs font-medium px-2.5 py-1 rounded-full"
-                      style={{
-                        background: `${project.accent}20`,
-                        color: project.accent,
-                        border: `1px solid ${project.accent}40`,
-                      }}
+    return (
+        <div className="pt-28 pb-20">
+            <div className="wrap">
+                <AnimatedSection className="mb-12">
+                    <Link
+                        href="/"
+                        className="inline-flex items-center gap-2 text-sm transition-colors"
+                        style={{ color: "var(--color-muted-foreground)" }}
                     >
-                      {project.type}
-                    </span>
-                    <span className="text-xs" style={{ color: "var(--color-muted-foreground)" }}>
-                      {project.year}
-                    </span>
-                  </div>
-                  <span className="w-8 h-8 flex items-center justify-center rounded-full border opacity-0 group-hover:opacity-100 transition-all duration-200 shrink-0"
-                    style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)", background: "var(--color-card)" }}>
-                    <ArrowUpRight size={13} />
-                  </span>
-                </div>
+                        <ArrowLeft size={14} />
+                        Back home
+                    </Link>
+                </AnimatedSection>
 
-                {/* Bottom */}
-                <div className="mt-5">
-                  <h2 className="font-heading font-semibold text-lg mb-2" style={{ color: "var(--color-foreground)" }}>
-                    {project.title}
-                  </h2>
-                  <p className="text-sm leading-relaxed mb-4 line-clamp-2" style={{ color: "var(--color-muted-foreground)" }}>
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.slice(0, 3).map((tag) => (
-                      <span key={tag} className="tag text-[11px] px-2 py-0.5">{tag}</span>
+                <AnimatedSection className="mb-14">
+                    <p className="section-label mb-3">All Work</p>
+                    <h1
+                        className="font-heading font-bold text-4xl md:text-5xl leading-tight"
+                        style={{ color: "var(--color-foreground)" }}
+                    >
+                        Every project I&apos;ve shipped.
+                    </h1>
+                    <p
+                        className="mt-4 max-w-xl leading-relaxed"
+                        style={{ color: "var(--color-muted-foreground)" }}
+                    >
+                        {projects.length} projects across Web3, AI tools, SaaS platforms,
+                        and e-commerce. Ranging from solo builds to multi-month client
+                        engagements.
+                    </p>
+                </AnimatedSection>
+
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {projects.map((project, i) => (
+                        <AnimatedSection key={project.slug} delay={i * 0.06}>
+                            <Link
+                                href={`/project/${project.slug}`}
+                                className="group relative rounded-2xl overflow-hidden border flex flex-col min-h-[220px] p-6 transition-all duration-300"
+                                style={{
+                                    background: `linear-gradient(135deg, ${isDark ? project.bgFrom : project.bgFromLight
+                                        } 0%, ${isDark ? project.bgTo : project.bgToLight} 100%)`,
+                                    borderColor: "var(--color-border)",
+                                    display: "flex",
+                                }}
+                                onMouseEnter={(e) =>
+                                (e.currentTarget.style.borderColor =
+                                    "var(--color-border-strong)")
+                                }
+                                onMouseLeave={(e) =>
+                                    (e.currentTarget.style.borderColor = "var(--color-border)")
+                                }
+                            >
+                                {/* Top row */}
+                                <div className="flex items-start justify-between mb-auto">
+                                    <div className="flex items-center gap-2 flex-wrap">
+                                        <span
+                                            className="text-xs font-medium px-2.5 py-1 rounded-full"
+                                            style={{
+                                                background: `${project.accent}20`,
+                                                color: project.accent,
+                                                border: `1px solid ${project.accent}40`,
+                                            }}
+                                        >
+                                            {project.type}
+                                        </span>
+                                        <span
+                                            className="text-xs"
+                                            style={{ color: "var(--color-muted-foreground)" }}
+                                        >
+                                            {project.year}
+                                        </span>
+                                    </div>
+                                    <span
+                                        className="w-8 h-8 flex items-center justify-center rounded-full border opacity-0 group-hover:opacity-100 transition-all duration-200 shrink-0"
+                                        style={{
+                                            borderColor: "var(--color-border)",
+                                            color: "var(--color-muted-foreground)",
+                                            background: "var(--color-card)",
+                                        }}
+                                    >
+                                        <ArrowUpRight size={13} />
+                                    </span>
+                                </div>
+
+                                {/* Bottom */}
+                                <div className="mt-5">
+                                    <h2
+                                        className="font-heading font-semibold text-lg mb-2"
+                                        style={{ color: "var(--color-foreground)" }}
+                                    >
+                                        {project.title}
+                                    </h2>
+                                    <p
+                                        className="text-sm leading-relaxed mb-4 line-clamp-2"
+                                        style={{ color: "var(--color-muted-foreground)" }}
+                                    >
+                                        {project.description}
+                                    </p>
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {project.tags.slice(0, 3).map((tag) => (
+                                            <span key={tag} className="tag text-[11px] px-2 py-0.5">
+                                                {tag}
+                                            </span>
+                                        ))}
+                                        {project.tags.length > 3 && (
+                                            <span className="tag text-[11px] px-2 py-0.5">
+                                                +{project.tags.length - 3}
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                            </Link>
+                        </AnimatedSection>
                     ))}
-                    {project.tags.length > 3 && (
-                      <span className="tag text-[11px] px-2 py-0.5">+{project.tags.length - 3}</span>
-                    )}
-                  </div>
                 </div>
-              </Link>
-            </AnimatedSection>
-          ))}
+            </div>
         </div>
-      </div>
-    </div>
-  );
+    );
+}
+```
+
+## app/projects/page.tsx
+
+```typescriptreact
+// app/projects/page.tsx
+import type { Metadata } from "next";
+import ProjectsClient from "./ProjectsClient";
+
+export const metadata: Metadata = {
+  title: "Projects — Umair Amir",
+  description:
+    "All projects built by Umair Amir — MERN, Web3, AI integrations, Shopify, and more.",
+};
+
+export default function ProjectsPage() {
+  return <ProjectsClient />;
 }
 ```
 
@@ -2176,13 +2222,12 @@ export function CaseStudies() {
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { NotifySuccess, NotifyError } from "@/utils/toast";
-import { Toast, type ToastType } from "@/components/ui/toast";
 import {
   Mail, Github, Linkedin, Twitter, ArrowUpRight,
   Briefcase, Send,
 } from "lucide-react";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { NotifyError, NotifySuccess } from "../shared/Toaster";
 
 const socials = [
   { label: "Email", value: "codewithumair867@gmail.com", href: "mailto:codewithumair867@gmail.com", icon: Mail },
@@ -2192,19 +2237,11 @@ const socials = [
   { label: "Upwork", value: "Hire me on Upwork", href: "https://www.upwork.com/freelancers/~01388f266c44797260?viewMode=1", icon: Briefcase },
 ];
 
-const budgets = [
-  "< $500", "$500–$2k", "$2k–$5k", "$5k–$15k", "$15k+", "Let's discuss",
-];
-
-type Status = "idle" | "loading";
+const budgets = ["< $500", "$500–$2k", "$2k–$5k", "$5k–$15k", "$15k+", "Let's discuss"];
 
 export function Contact() {
-  const [form, setForm] = useState({
-    name: "", email: "", subject: "", budget: "", message: "",
-  });
-  const [status, setStatus] = useState<Status>("idle");
-  const [toast, setToast] = useState<{ type: ToastType; message: string }>({ type: null, message: "" });
-  const closeToast = () => setToast({ type: null, message: "" });
+  const [form, setForm] = useState({ name: "", email: "", subject: "", budget: "", message: "" });
+  const [loading, setLoading] = useState(false);
 
   const set = (k: keyof typeof form) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -2212,8 +2249,8 @@ export function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (status === "loading") return;
-    setStatus("loading");
+    if (loading) return;
+    setLoading(true);
 
     try {
       const res = await fetch("/api/contact", {
@@ -2224,11 +2261,11 @@ export function Contact() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
       setForm({ name: "", email: "", subject: "", budget: "", message: "" });
-      setToast({ type: "success", message: "Message sent! I'll get back to you within 24 hours." });
+      NotifySuccess("Message sent! I'll get back to you within 24 hours.");
     } catch (err: unknown) {
-      setToast({ type: "error", message: err instanceof Error ? err.message : "Please try again or email me directly." });
+      NotifyError(err instanceof Error ? err.message : "Please try again or email me directly.");
     } finally {
-      setStatus("idle");
+      setLoading(false);
     }
   };
 
@@ -2279,7 +2316,6 @@ export function Contact() {
         </div>
 
         <div className="grid lg:grid-cols-12 gap-12 items-start">
-
           {/* ── LEFT: Form ── */}
           <div className="lg:col-span-7">
             <AnimatedSection>
@@ -2288,44 +2324,18 @@ export function Contact() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label style={labelStyle}>Name *</label>
-                    <input
-                      type="text"
-                      placeholder="Your name"
-                      value={form.name}
-                      onChange={set("name")}
-                      onFocus={onFocus}
-                      onBlur={onBlur}
-                      required
-                      style={inputBase}
-                    />
+                    <input type="text" placeholder="Your name" value={form.name} onChange={set("name")} onFocus={onFocus} onBlur={onBlur} required style={inputBase} />
                   </div>
                   <div>
                     <label style={labelStyle}>Email *</label>
-                    <input
-                      type="email"
-                      placeholder="you@company.com"
-                      value={form.email}
-                      onChange={set("email")}
-                      onFocus={onFocus}
-                      onBlur={onBlur}
-                      required
-                      style={inputBase}
-                    />
+                    <input type="email" placeholder="you@company.com" value={form.email} onChange={set("email")} onFocus={onFocus} onBlur={onBlur} required style={inputBase} />
                   </div>
                 </div>
 
                 {/* Subject */}
                 <div>
                   <label style={labelStyle}>Subject</label>
-                  <input
-                    type="text"
-                    placeholder="What's this about?"
-                    value={form.subject}
-                    onChange={set("subject")}
-                    onFocus={onFocus}
-                    onBlur={onBlur}
-                    style={inputBase}
-                  />
+                  <input type="text" placeholder="What's this about?" value={form.subject} onChange={set("subject")} onFocus={onFocus} onBlur={onBlur} style={inputBase} />
                 </div>
 
                 {/* Budget pills */}
@@ -2368,17 +2378,10 @@ export function Contact() {
                 </div>
 
                 {/* Submit */}
-                <Button
-                  type="submit"
-                  size="lg"
-                  loading={status === "loading"}
-                  className="w-full rounded-full font-semibold"
-                >
-                  {status === "idle" && <Send size={17} />}
-                  {status === "loading" ? "Sending…" : "Send Message"}
+                <Button type="submit" size="lg" loading={loading} className="w-full rounded-full font-semibold">
+                  {!loading && <Send size={17} />}
+                  {loading ? "Sending…" : "Send Message"}
                 </Button>
-
-
               </form>
             </AnimatedSection>
           </div>
@@ -2396,16 +2399,10 @@ export function Contact() {
                       rel="noopener noreferrer"
                       className="group flex items-center gap-4 p-4 rounded-xl border transition-all duration-200"
                       style={{ background: "var(--color-card)", borderColor: "var(--color-border)" }}
-                      onMouseEnter={e => {
-                        e.currentTarget.style.background = "var(--color-card-hover)";
-                        e.currentTarget.style.borderColor = "var(--color-border-strong)";
-                      }}
-                      onMouseLeave={e => {
-                        e.currentTarget.style.background = "var(--color-card)";
-                        e.currentTarget.style.borderColor = "var(--color-border)";
-                      }}
+                      onMouseEnter={e => { e.currentTarget.style.background = "var(--color-card-hover)"; e.currentTarget.style.borderColor = "var(--color-border-strong)"; }}
+                      onMouseLeave={e => { e.currentTarget.style.background = "var(--color-card)"; e.currentTarget.style.borderColor = "var(--color-border)"; }}
                     >
-                      <div className="w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-all"
+                      <div className="w-9 h-9 rounded-full border flex items-center justify-center shrink-0"
                         style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)" }}>
                         <Icon size={15} />
                       </div>
@@ -2422,7 +2419,7 @@ export function Contact() {
                 );
               })}
 
-              {/* Availability badge */}
+              {/* Availability */}
               <AnimatedSection delay={0.42}>
                 <div className="mt-4 flex items-center gap-3 px-4 py-3 rounded-xl border"
                   style={{ borderColor: "var(--color-border)", background: "var(--color-card)" }}>
@@ -2434,10 +2431,8 @@ export function Contact() {
               </AnimatedSection>
             </div>
           </div>
-
         </div>
       </div>
-      <Toast type={toast.type} message={toast.message} onClose={closeToast} />
     </section>
   );
 }
@@ -2640,7 +2635,7 @@ function CursorGlow() {
   return (
     <div
       ref={ref}
-      className="pointer-events-none fixed z-0 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full"
+      className="pointer-events-none fixed z-0 -translate-x-1/2 -translate-y-1/2 w-125 h-125 rounded-full"
       style={{
         background:
           "radial-gradient(circle, rgba(196,255,77,0.028) 0%, transparent 65%)",
@@ -2765,10 +2760,10 @@ export function Hero() {
               Let&apos;s Talk
             </Link>
             <a
-              href="mailto:hello@umairamir.com"
+              href="mailto:codewithumair867@gmail.com"
               className="group inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors ml-1"
             >
-              hello@umairamir.com
+              codewithumair867@gmail.com
               <ArrowUpRight
                 size={13}
                 className="opacity-0 group-hover:opacity-100 transition-opacity"
@@ -4851,6 +4846,7 @@ export default nextConfig;
     "@radix-ui/react-tabs": "^1.1.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "code-snapper": "^1.0.0",
     "framer-motion": "^12.0.0",
     "lenis": "^1.1.14",
     "lucide-react": "^0.479.0",
@@ -4860,7 +4856,6 @@ export default nextConfig;
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hot-toast": "^2.6.0",
-    "sonner": "^2.0.7",
     "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {

@@ -19,7 +19,7 @@ export function ScrollProgress() {
         top: 0,
         left: 0,
         right: 0,
-        height: "2px",
+        height: "3px",
         zIndex: 100,
         transformOrigin: "0%",
         background: "var(--color-accent)",

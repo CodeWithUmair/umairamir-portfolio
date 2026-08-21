@@ -2,56 +2,90 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   DARK THEME (default)
+   FORGE — design tokens (single light theme, neo-brutalist warm
+   orange + espresso ink system, ported from the Forgespire brand)
 ───────────────────────────────────────────────────────────── */
-:root,
-.dark {
-  --color-background: #07090f;
-  --color-surface: #0b0f1a;
-  --color-card: #0f1522;
-  --color-card-hover: #131c30;
-
-  --color-foreground: #e4eaf6; /* brighter — was #D8E0EF */
-  --color-muted: #1e2a3a;
-  --color-muted-foreground: #7a90aa; /* lifted — was #4B5A73 */
-
-  --color-accent: #c4ff4d;
-  --color-accent-foreground: #07090f;
-  --color-accent-dim: #8fb82a;
-
-  --color-border: rgb(255 255 255 / 8%);
-  --color-border-strong: rgb(255 255 255 / 16%);
-  --color-ring: #c4ff4d;
-
-  --dot-color: rgb(255 255 255 / 5%);
-  --grain-opacity: 0.035;
-
-  color-scheme: dark;
-}
-
-/* ─────────────────────────────────────────────────────────────
-   LIGHT THEME
-───────────────────────────────────────────────────────────── */
-.light {
-  --color-background: #f7f8fc;
-  --color-surface: #eff1f8;
+:root {
+  --color-background: #fffbf5;
+  --color-surface: #fff5ec;
   --color-card: #ffffff;
-  --color-card-hover: #f0f3fb;
+  --color-card-hover: #fbe9da;
 
-  --color-foreground: #0d1117;
-  --color-muted: #e2e6f0;
-  --color-muted-foreground: #4a5568;
+  --color-foreground: #231914;
+  --color-muted: #f6ece1;
+  --color-muted-foreground: #7a6a5d;
 
-  --color-accent: #5b8a00; /* darker lime — readable on white */
-  --color-accent-foreground: #ffffff;
-  --color-accent-dim: #3d6200;
+  --color-accent: #f25c18;
+  --color-accent-foreground: #2a1407;
+  --color-accent-2: #c2410c;
+  --color-accent-2-foreground: #fff5ec;
 
-  --color-border: rgb(0 0 0 / 8%);
-  --color-border-strong: rgb(0 0 0 / 16%);
-  --color-ring: #5b8a00;
+  --color-divider: #ece0d4;
+  --color-border: var(--color-divider);
+  --color-border-strong: color-mix(in srgb, #231914 28%, transparent);
+  --color-ring: #f25c18;
 
-  --dot-color: rgb(0 0 0 / 5%);
-  --grain-opacity: 0.02;
+  /* Tonal ramps — both stay inside the warm orange/rust family, so any
+     step of either reads as "the brand," never a competing hue. */
+  --color-neutral-100: #fefbf7;
+  --color-neutral-200: #f6ece1;
+  --color-neutral-300: #ece0d4;
+  --color-neutral-400: #d8c4ae;
+  --color-neutral-500: #b3a08c;
+  --color-neutral-600: #8a7c6e;
+  --color-neutral-700: #665b4f;
+  --color-neutral-800: #453d34;
+  --color-neutral-900: #231914;
+
+  --color-accent-100: #fff2eb;
+  --color-accent-200: #fcebdd;
+  --color-accent-300: #fad0af;
+  --color-accent-400: #f6a06b;
+  --color-accent-500: #f25c18;
+  --color-accent-600: #d94e0f;
+  --color-accent-700: #b2410c;
+  --color-accent-800: #8c3309;
+  --color-accent-900: #5a2a0c;
+
+  --color-accent-2-100: #fef3e2;
+  --color-accent-2-200: #fbe4bf;
+  --color-accent-2-300: #f7cd8a;
+  --color-accent-2-400: #f0a94f;
+  --color-accent-2-500: #c2410c;
+  --color-accent-2-600: #9a3209;
+  --color-accent-2-700: #7c2d12;
+  --color-accent-2-800: #5c2109;
+  --color-accent-2-900: #3d1607;
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-heading-weight: 700;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Component-local spacing scale (1.10x density). Scoped to the component
+     classes below, not wired into Tailwind's own spacing scale, so ordinary
+     padding, gap and margin utilities elsewhere are unaffected. */
+  --space-1: 4.4px;
+  --space-2: 8.8px;
+  --space-3: 13.2px;
+  --space-4: 17.6px;
+  --space-6: 26.4px;
+  --space-8: 35.2px;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #231914 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #231914 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #231914 22%, transparent);
+
+  /* — neo-brutalist offset shadows, the Forgespire signature — */
+  --shadow-brutal-sm: 3px 3px 0 0 var(--color-foreground);
+  --shadow-brutal: 5px 5px 0 0 var(--color-foreground);
+  --shadow-brutal-lg: 8px 8px 0 0 var(--color-foreground);
+  --shadow-brutal-accent: 6px 6px 0 0 var(--color-accent);
 
   color-scheme: light;
 }
@@ -60,9 +94,9 @@
    @theme — Tailwind token bridge
 ───────────────────────────────────────────────────────────── */
 @theme {
-  --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-heading: "Syne", system-ui, sans-serif;
-  --font-mono: "Fira Code", "Cascadia Code", ui-monospace, monospace;
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
 
   --color-background: var(--color-background);
   --color-surface: var(--color-surface);
@@ -73,75 +107,144 @@
   --color-muted-foreground: var(--color-muted-foreground);
   --color-accent: var(--color-accent);
   --color-accent-foreground: var(--color-accent-foreground);
+  --color-accent-2: var(--color-accent-2);
+  --color-accent-2-foreground: var(--color-accent-2-foreground);
   --color-border: var(--color-border);
   --color-border-strong: var(--color-border-strong);
   --color-ring: var(--color-ring);
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.25rem;
+  --color-neutral-100: var(--color-neutral-100);
+  --color-neutral-200: var(--color-neutral-200);
+  --color-neutral-300: var(--color-neutral-300);
+  --color-neutral-400: var(--color-neutral-400);
+  --color-neutral-500: var(--color-neutral-500);
+  --color-neutral-600: var(--color-neutral-600);
+  --color-neutral-700: var(--color-neutral-700);
+  --color-neutral-800: var(--color-neutral-800);
+  --color-neutral-900: var(--color-neutral-900);
+
+  --color-accent-100: var(--color-accent-100);
+  --color-accent-200: var(--color-accent-200);
+  --color-accent-300: var(--color-accent-300);
+  --color-accent-400: var(--color-accent-400);
+  --color-accent-500: var(--color-accent-500);
+  --color-accent-600: var(--color-accent-600);
+  --color-accent-700: var(--color-accent-700);
+  --color-accent-800: var(--color-accent-800);
+  --color-accent-900: var(--color-accent-900);
+
+  --color-accent-2-100: var(--color-accent-2-100);
+  --color-accent-2-200: var(--color-accent-2-200);
+  --color-accent-2-300: var(--color-accent-2-300);
+  --color-accent-2-400: var(--color-accent-2-400);
+  --color-accent-2-500: var(--color-accent-2-500);
+  --color-accent-2-600: var(--color-accent-2-600);
+  --color-accent-2-700: var(--color-accent-2-700);
+  --color-accent-2-800: var(--color-accent-2-800);
+  --color-accent-2-900: var(--color-accent-2-900);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
   --radius-full: 9999px;
 }
 
 /* ─────────────────────────────────────────────────────────────
    BASE RESET
+   Wrapped in @layer base so Tailwind's utilities and this file's
+   own @layer components classes (.btn, .tag, .nav a, ...) correctly
+   override these element-selector defaults. Unlayered rules beat
+   every layer regardless of specificity, so leaving these bare would
+   make e.g. plain `a { color }` win over `.btn-primary`'s color.
 ───────────────────────────────────────────────────────────── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    font-size: 18px;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    text-wrap: pretty;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    margin: 0 0 var(--space-2);
+  }
+
+  a {
+    color: var(--color-accent);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--color-accent-600);
+  }
+
+  /* Text selection */
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-muted);
+    border-radius: 2px;
+  }
+
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  /* Base font bumped to 18px (+2px from default 16px) */
-  font-size: 18px;
+/* ─────────────────────────────────────────────────────────────
+   BRUTALIST UTILITIES
+   Hard offset shadows in the ink color — the Forgespire signature.
+   Usage: class="shadow-brutal" / "shadow-brutal-lg" etc.
+───────────────────────────────────────────────────────────── */
+@utility shadow-brutal {
+  box-shadow: var(--shadow-brutal);
 }
-
-body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
-  font-size: 1rem; /* 18px */
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+@utility shadow-brutal-sm {
+  box-shadow: var(--shadow-brutal-sm);
 }
-
-/* Text selection */
-::selection {
-  background: var(--color-accent);
-  color: var(--color-accent-foreground);
+@utility shadow-brutal-lg {
+  box-shadow: var(--shadow-brutal-lg);
 }
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 3px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-background);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-muted);
-  border-radius: 2px;
-}
-
-/* Grain texture */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 200px 200px;
+@utility shadow-brutal-accent {
+  box-shadow: var(--shadow-brutal-accent);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -151,14 +254,22 @@ body::after {
   .font-heading {
     font-family: var(--font-heading);
   }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
 
-  .dot-grid {
-    background-image: radial-gradient(
-      circle,
-      var(--dot-color) 1px,
-      transparent 1px
-    );
-    background-size: 28px 28px;
+  /* Every photograph goes through this — desaturated, lower-contrast
+     and lifted, so it sits back into the warm page instead of on top
+     of it. */
+  .washed {
+    filter: saturate(0.6) contrast(0.85) brightness(1.1) opacity(0.94);
+  }
+
+  /* Lucide icons render stroke-width as a plain SVG attribute (low
+     specificity), so this reliably overrides every icon sitewide
+     without touching individual call sites. */
+  .lucide {
+    stroke-width: 2.25;
   }
 
   .section-pad {
@@ -199,10 +310,7 @@ body::after {
   }
 
   .glow-accent {
-    box-shadow: 0 0 40px 0 rgb(196 255 77 / 15%);
-  }
-  .light .glow-accent {
-    box-shadow: 0 0 40px 0 rgb(91 138 0 / 18%);
+    box-shadow: 0 0 40px 0 color-mix(in srgb, var(--color-accent) 18%, transparent);
   }
 
   .glass-card {
@@ -211,7 +319,6 @@ body::after {
     backdrop-filter: blur(8px);
   }
 
-  /* Smooth theme transitions on key properties */
   .theme-transition {
     transition:
       background-color 0.3s ease,
@@ -224,30 +331,302 @@ body::after {
    COMPONENTS
 ───────────────────────────────────────────────────────────── */
 @layer components {
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.694rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .section-label::before {
+    content: "/ ";
+  }
+
+  /* — buttons — */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--color-foreground);
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: var(--radius-full);
+    padding: var(--space-2) calc(var(--space-3) * 1.2);
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn svg {
+    display: block;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    border-color: var(--color-foreground);
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+    box-shadow: var(--shadow-brutal);
+  }
+  .btn-primary:hover {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-brutal-sm);
+  }
+  .btn-primary:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+  .btn-secondary {
+    border-color: var(--color-foreground);
+    background: var(--color-card);
+    color: var(--color-foreground);
+    box-shadow: var(--shadow-brutal);
+  }
+  .btn-secondary:hover {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-brutal-sm);
+    background: var(--color-surface);
+  }
+  .btn-secondary:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+  .btn-ghost {
+    color: var(--color-accent);
+    padding-inline: var(--space-1);
+  }
+  .btn-ghost:hover {
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+  .btn-ghost:active {
+    background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  .btn-block {
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+
+  /* — tags — */
   .tag {
     display: inline-flex;
     align-items: center;
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--radius-full);
+    border-radius: 6px;
     border: 1px solid var(--color-border);
-    font-size: 0.722rem; /* ~13px at 18px base */
+    padding: 3px 9px;
+    font-size: 0.694rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--color-muted-foreground);
     white-space: nowrap;
-    transition:
-      color 0.2s,
-      border-color 0.2s;
   }
-  .tag:hover {
-    color: var(--color-foreground);
-    border-color: var(--color-border-strong);
+  .tag-accent {
+    border-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+    background: var(--color-accent-200);
+    color: var(--color-accent-900);
+  }
+  .tag-accent-2 {
+    border-color: color-mix(in srgb, var(--color-accent-2) 25%, transparent);
+    background: var(--color-accent-2-100);
+    color: var(--color-accent-2-800);
+  }
+  .tag-neutral {
+    background: var(--color-muted);
+    color: var(--color-muted-foreground);
+  }
+  .tag-outline {
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    background: transparent;
   }
 
-  .section-label {
-    font-size: 0.667rem; /* ~12px */
-    font-weight: 600;
-    letter-spacing: 0.15em;
+  /* — form fields — */
+  .field > label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: color-mix(in srgb, var(--color-foreground) 70%, transparent);
+  }
+  .input {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--color-foreground);
+    caret-color: var(--color-accent);
+    background: var(--color-card);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .input:hover {
+    border-color: color-mix(in srgb, var(--color-foreground) 45%, transparent);
+  }
+  .input:focus-visible {
+    border-color: var(--color-accent);
+    outline-offset: 0;
+  }
+  textarea.input {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  .radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .radio input,
+  .seg-opt input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .radio .dot {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-border);
+  }
+  .radio:hover .dot {
+    border-color: var(--color-accent);
+  }
+  .radio input:checked + .dot {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    box-shadow: inset 0 0 0 4px var(--color-background);
+  }
+  .radio input:focus-visible + .dot {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    border: 2px solid var(--color-foreground);
+    border-radius: var(--radius-full);
+  }
+  .seg-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .seg-opt + .seg-opt {
+    border-left: 2px solid var(--color-foreground);
+  }
+  .seg-opt:has(input:checked) {
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+  .seg-opt:not(:has(input:checked)):hover {
+    background: var(--color-surface);
+  }
+  .seg-opt:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  /* — cards: 2px ink border + hard offset shadow, press-down on hover — */
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border: 2px solid var(--color-foreground);
+    border-radius: var(--radius-lg);
+    background: var(--color-card);
+    box-shadow: var(--shadow-brutal);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translate(3px, 3px);
+    box-shadow: var(--shadow-brutal-sm);
+  }
+  .card-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-accent);
+  }
+  .card-title {
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .card-body {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.8;
+    flex: 1;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: color-mix(in srgb, var(--color-foreground) 50%, transparent);
+  }
+  .elev-sm {
+    box-shadow: var(--shadow-sm);
+  }
+  .elev-md {
+    box-shadow: var(--shadow-md);
+  }
+  .elev-lg {
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* — navigation — */
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 10px 10px 10px 22px;
+    border: 2px solid var(--color-foreground);
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--color-card) 90%, transparent);
+    box-shadow: var(--shadow-brutal-sm);
+    backdrop-filter: blur(10px);
+  }
+  .nav-brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 19px;
+    margin-right: auto;
+  }
+  .nav a:not(.btn) {
+    color: var(--color-muted-foreground);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav a:not(.btn):hover,
+  .nav a:not(.btn)[aria-current="page"] {
+    color: var(--color-foreground);
   }
 }
 
@@ -280,6 +659,19 @@ main {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Decorative keyframes ── */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pulsey {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
 }
 
 /* ── Spin keyframe (Tailwind v4 doesn't auto-inject this) ── */
@@ -293,8 +685,4 @@ main {
 }
 .animate-spin {
   animation: spin 0.75s linear infinite;
-}
-
-button {
-  cursor: pointer;
 }

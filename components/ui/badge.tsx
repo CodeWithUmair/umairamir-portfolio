@@ -15,7 +15,7 @@ const badgeVariants = cva(
         outline:
           "border border-border text-muted-foreground hover:text-foreground hover:border-border-strong",
         accent:
-          "bg-[rgb(196_255_77_/_0.1)] border border-[rgb(196_255_77_/_0.25)] text-accent",
+          "bg-accent-100 border border-accent-200 text-accent-800",
       },
     },
     defaultVariants: {

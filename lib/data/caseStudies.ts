@@ -10,15 +10,121 @@ export type CaseStudy = {
   problem: string;
   solution: string;
   outcome: string;
+  hardPart: string;
+  metrics: { value: string; label: string }[];
   stack: string[];
   highlights: string[];
-  accent: string;
+  image?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "lightnx-defence",
+    slug: "rwa",
     number: "01",
+    client: "Decrypted Labs",
+    title: "Three RWA Platforms, Three Chains",
+    type: "RWA · Multi chain",
+    year: "2023 to 2025",
+    summary:
+      "Tokenizing real world assets on Ethereum, BNB Chain and Algorand. Same goal each time, three very different sets of constraints, and every one of them shipped to mainnet.",
+    problem:
+      "Real assets like property are high value and illiquid, so ordinary investors are locked out. Tokenizing them sounds simple until you hit compliance, issuance control, and the fact that a bug in a contract is permanent.",
+    solution:
+      "For each chain I built the token contracts, the issuance and distribution logic, investor onboarding with KYC gates, campaign pages, investor dashboards and an admin panel for the issuer. Ethereum used ERC-20 fractional ownership with IPFS metadata, BNB Chain was chosen where the economics only worked on low fees, and Algorand used ASA with instant finality and built in asset controls for the compliance heavy case.",
+    outcome:
+      "Three working platforms where investors buy fractional ownership of real assets, issuers control supply and compliance, and the whole flow from signup to token holding runs without manual intervention.",
+    hardPart:
+      "Every chain has a different toolchain, a different fee model and different assumptions about compliance. The real work was not writing three sets of contracts, it was deciding which chain fitted each business case and then designing the money flow so that a mistake could not become permanent. Testing, staging and audit discipline mattered more than the code itself.",
+    metrics: [
+      { value: "3", label: "platforms live across three networks" },
+      { value: "Fractional", label: "ownership of real assets on chain" },
+      { value: "End to end", label: "contracts, frontend and admin" },
+      { value: "Mainnet", label: "deployed, not left on testnet" },
+    ],
+    stack: ["Solidity", "Ethereum", "BNB Chain", "Algorand", "Next.js"],
+    highlights: [
+      "ERC-20 fractional ownership with IPFS metadata on Ethereum",
+      "BEP-20 tokenization tuned for low-fee economics on BNB Chain",
+      "ASA issuance with instant finality on Algorand",
+      "Investor onboarding, KYC gates and issuer admin panel on each chain",
+    ],
+  },
+  {
+    slug: "medical",
+    number: "02",
+    client: "Decrypted Labs",
+    title: "Medical CRM with AI Automation",
+    type: "AI · Healthcare",
+    year: "2024 to 2025",
+    summary:
+      "A practice management system where clinical staff were losing hours a week to admin. I built the CRM, then wired AI automation into the parts that were pure repetition.",
+    problem:
+      "Patient records, scheduling and billing lived in separate places, and staff spent hours every week retyping intake forms, summarising notes and routing documents to the right person.",
+    solution:
+      "A unified CRM with patient records, appointment scheduling, billing and reporting under role based access. On top of that, AI automation for intake summarisation, document classification and routing, plus reporting dashboards so the practice could see where time was actually going.",
+    outcome:
+      "Staff stopped retyping and started reviewing. The repetitive admin runs quietly in the background, the records live in one place, and the practice can see its own numbers without building a spreadsheet.",
+    hardPart:
+      "Healthcare data is unforgiving. AI that is roughly right is worse than no AI at all, so every automated step had to be reviewable, reversible and clearly attributed to a source. I designed the automation to draft and suggest rather than silently decide, which is what made staff trust it enough to actually use it.",
+    metrics: [
+      { value: "Hours", label: "of manual admin removed each week" },
+      { value: "Auto", label: "intake summaries and routing" },
+      { value: "Role based", label: "access across the whole practice" },
+      { value: "One system", label: "records, scheduling and billing" },
+    ],
+    stack: ["Next.js", "OpenAI", "PostgreSQL", "Automation"],
+    highlights: [
+      "Unified CRM for records, scheduling and billing",
+      "AI-driven intake summarisation and document routing",
+      "Role-based access across the practice",
+      "Automation drafts and suggests — never decides silently",
+    ],
+  },
+  {
+    slug: "devpost-ai",
+    number: "03",
+    client: "Personal SaaS",
+    title: "Automated LinkedIn Content from GitHub Commits",
+    type: "AI Developer Tool",
+    year: "2025",
+    summary:
+      "Developers do interesting work every day and never talk about it. Built a tool that reads your GitHub commits, uses OpenAI to write developer-voice LinkedIn posts, and publishes them on a schedule.",
+    problem:
+      "Most developers are too deep in the work to think about personal branding. Writing LinkedIn posts about what you built is time-consuming, and most people just don't do it. The knowledge stays locked in commit messages that nobody outside the repo ever sees.",
+    solution:
+      "Users connect GitHub and LinkedIn via OAuth (NextAuth v5). The app pulls recent commits, sends them to OpenAI with a prompt tuned for developer voice — not corporate speak — and generates post drafts. Users can review and edit before scheduling. BullMQ with Upstash Redis handles the background job queue. Posts go out at the time the user sets, adjusted for their timezone. Deployed to Vercel with a background worker running separately.",
+    outcome:
+      "An automated personal branding pipeline that runs on its own once connected. Users get consistent LinkedIn presence reflecting their actual work, without writing a single post manually.",
+    hardPart:
+      "Commit messages are terrible source material. Getting from raw diffs to something worth reading meant shaping the prompt around what was actually interesting in the work, and giving the user an edit step before anything reached their public profile.",
+    metrics: [
+      { value: "1 click", label: "from commits to a finished post" },
+      { value: "2 OAuth", label: "GitHub and LinkedIn connected" },
+      { value: "Scheduled", label: "background publishing on a queue" },
+      { value: "Queued", label: "BullMQ jobs on Upstash Redis" },
+    ],
+    stack: [
+      "Next.js 16",
+      "NextAuth v5",
+      "OpenAI API",
+      "BullMQ",
+      "Upstash Redis",
+      "LinkedIn API",
+      "MongoDB",
+      "Vercel",
+      "TypeScript",
+    ],
+    highlights: [
+      "NextAuth v5 with GitHub + LinkedIn OAuth provider setup",
+      "OpenAI prompt engineering for developer-voice content generation",
+      "BullMQ delayed job scheduling with Upstash Redis on Vercel Edge",
+      "Timezone-aware scheduling with user-configurable posting windows",
+      "Post draft review flow before committing to the schedule",
+    ],
+  },
+  {
+    slug: "lightnx-defence",
+    number: "04",
     client: "LightNX Defence",
     title: "Digitizing a Defence Procurement Workflow",
     type: "B2B SaaS Platform",
@@ -31,6 +137,14 @@ export const caseStudies: CaseStudy[] = [
       "Built a full-stack platform on Next.js and NestJS. Admins create RFQs with line items, deadlines, and compliance requirements. Vendors log in, review RFQs, and submit structured proposals. A built-in chat component handles negotiations with full message history. Compliance documents are uploaded and tracked per vendor. The admin panel gives full visibility into every active procurement.",
     outcome:
       "The entire procurement cycle — from RFQ to vendor selection — now runs through the platform. Zero emails exchanged for routine procurement. Every interaction is logged. Admins can track compliance status in real time and export audit trails on demand.",
+    hardPart:
+      "In defence procurement the audit trail is the product. Every state change needed to be recorded, attributable and impossible to quietly edit later, which shaped the data model far more than the interface did.",
+    metrics: [
+      { value: "100%", label: "of RFQs moved off email" },
+      { value: "Real time", label: "vendor negotiation and bidding" },
+      { value: "1", label: "source of truth for compliance" },
+      { value: "3 roles", label: "buyer, vendor and admin flows" },
+    ],
     stack: [
       "Next.js 16",
       "NestJS",
@@ -50,11 +164,10 @@ export const caseStudies: CaseStudy[] = [
       "Compliance document tracking per vendor per RFQ",
       "Admin proposal review and approval workflows",
     ],
-    accent: "#4FC3F7",
   },
   {
     slug: "imdivinity",
-    number: "02",
+    number: "05",
     client: "IAMDivinity",
     title: "Fiat Payments & Subscription Billing for an MLM Platform",
     type: "FinTech / Web3 Platform",
@@ -67,6 +180,14 @@ export const caseStudies: CaseStudy[] = [
       "Diagnosed the Authorize.net credential mismatch — demo accounts don't work in the sandbox environment, full stop. Rebuilt the payment flow using createCustomerProfileFromTransaction so the first real charge also creates a Customer Information Manager (CIM) profile for recurring billing. Set short subscription expiry cycles in test mode to verify the billing loop. Fixed the personalVolume tracking logic in the rank calculation service. Provisioned a separate DigitalOcean droplet for staging with its own subdomain, MongoDB seed data, PM2 config, and Nginx reverse proxy.",
     outcome:
       "Fiat payment processing is live. Subscription renewals fire correctly on schedule. Rank advancement works as expected based on real volume data. The staging environment is isolated from production and used for all new feature testing before deployment.",
+    hardPart:
+      "Two payment worlds with completely different failure modes. A card charge can be refunded, an on chain distribution cannot, so the system had to treat the chain as the final step and never the first one.",
+    metrics: [
+      { value: "2 rails", label: "fiat and on chain, unified" },
+      { value: "Auto", label: "recurring CIM subscriptions" },
+      { value: "On chain", label: "rank reward distribution" },
+      { value: "CI/CD", label: "dedicated staging pipeline" },
+    ],
     stack: [
       "Next.js",
       "Node.js",
@@ -85,41 +206,5 @@ export const caseStudies: CaseStudy[] = [
       "personalVolume rank tracking fix in MLM commission engine",
       "Full staging environment with isolated DB, PM2 cluster, and subdomain",
     ],
-    accent: "#B39DDB",
-  },
-  {
-    slug: "devpost-ai",
-    number: "03",
-    client: "Personal SaaS",
-    title: "Automated LinkedIn Content from GitHub Commits",
-    type: "AI Developer Tool",
-    year: "2025",
-    summary:
-      "Developers do interesting work every day and never talk about it. Built a tool that reads your GitHub commits, uses OpenAI to write developer-voice LinkedIn posts, and publishes them on a schedule.",
-    problem:
-      "Most developers are too deep in the work to think about personal branding. Writing LinkedIn posts about what you built is time-consuming, and most people just don't do it. The knowledge stays locked in commit messages that nobody outside the repo ever sees.",
-    solution:
-      "Users connect GitHub and LinkedIn via OAuth (NextAuth v5). The app pulls recent commits, sends them to OpenAI with a prompt tuned for developer voice — not corporate speak — and generates post drafts. Users can review and edit before scheduling. BullMQ with Upstash Redis handles the background job queue. Posts go out at the time the user sets, adjusted for their timezone. Deployed to Vercel with a background worker running separately.",
-    outcome:
-      "An automated personal branding pipeline that runs on its own once connected. Users get consistent LinkedIn presence reflecting their actual work, without writing a single post manually.",
-    stack: [
-      "Next.js 16",
-      "NextAuth v5",
-      "OpenAI API",
-      "BullMQ",
-      "Upstash Redis",
-      "LinkedIn API",
-      "MongoDB",
-      "Vercel",
-      "TypeScript",
-    ],
-    highlights: [
-      "NextAuth v5 with GitHub + LinkedIn OAuth provider setup",
-      "OpenAI prompt engineering for developer-voice content generation",
-      "BullMQ delayed job scheduling with Upstash Redis on Vercel Edge",
-      "Timezone-aware scheduling with user-configurable posting windows",
-      "Post draft review flow before committing to the schedule",
-    ],
-    accent: "#C4FF4D",
   },
 ];
