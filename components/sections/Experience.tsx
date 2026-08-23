@@ -9,10 +9,11 @@ const experiences = [
     type: "Full time",
     points: [
       "Built three RWA tokenization platforms on Ethereum, BNB Chain and Algorand",
-      "Shipped AI agents and RAG pipelines into live client products",
+      "Shipped an embeddable RAG chat widget and AI agents into live client products",
       "Delivered LightNX, a full defence procurement platform",
-      "Built medical CRM systems with AI driven automation",
       "IAMDivinity billing platform joining fiat and on chain payments",
+      "Built TOWINTEL, a live dispatch platform for a real towing company",
+      "StablePal, a Solana payments platform for freelancers and gig workers",
       "Owned deployment, CI/CD and staging pipelines end to end",
     ],
   },
@@ -24,7 +25,7 @@ const experiences = [
     points: [
       "AI automation builds for small teams and founders",
       "Smart contract development and dApp integration",
-      "StablePal, an equestrian management SaaS",
+      "Practice management CRMs for a chiropractic clinic and a medical billing office",
       "Shopify and storefront builds for UAE and European clients",
     ],
   },

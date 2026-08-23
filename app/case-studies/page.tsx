@@ -10,7 +10,7 @@ import { CtaBand } from "@/components/shared/CtaBand";
 export const metadata: Metadata = {
   title: "Case Studies — Umair Amir",
   description:
-    "Five builds told properly. What was broken, the decisions made, what shipped, and what changed for the business afterwards.",
+    "Real builds told properly. What was broken, the decisions made, what shipped, and what changed for the business afterwards.",
 };
 
 export default function CaseStudiesPage() {
@@ -29,7 +29,7 @@ export default function CaseStudiesPage() {
             The problems, and how I solved them.
           </h1>
           <p className="mt-6 text-xl leading-relaxed max-w-[62ch] text-foreground/82">
-            Five builds told properly. What was broken, the decisions I made,
+            Real builds told properly. What was broken, the decisions I made,
             what I actually shipped, and what changed for the business
             afterwards.
           </p>

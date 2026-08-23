@@ -52,32 +52,32 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "medical",
     number: "02",
-    client: "Decrypted Labs",
-    title: "Medical CRM with AI Automation",
-    type: "AI · Healthcare",
-    year: "2024 to 2025",
+    client: "Chiro360",
+    title: "One CRM Backend, Two Healthcare Businesses",
+    type: "Healthcare SaaS",
+    year: "2025",
     summary:
-      "A practice management system where clinical staff were losing hours a week to admin. I built the CRM, then wired AI automation into the parts that were pure repetition.",
+      "Built a practice management CRM for a chiropractic clinic, then reused the same backend for a second client — a medical equipment billing office. Both were drowning in the same problem: paperwork that had to be retyped by hand.",
     problem:
-      "Patient records, scheduling and billing lived in separate places, and staff spent hours every week retyping intake forms, summarising notes and routing documents to the right person.",
+      "Intake forms, insurance documents and billing paperwork arrived as scans and PDFs. Someone had to open each one and retype it into the system before any work could actually start. That's slow, and it's the kind of job people make mistakes on by the fiftieth form of the day.",
     solution:
-      "A unified CRM with patient records, appointment scheduling, billing and reporting under role based access. On top of that, AI automation for intake summarisation, document classification and routing, plus reporting dashboards so the practice could see where time was actually going.",
+      "A NestJS and Prisma backend where uploaded documents go through AWS Textract, which reads the scan and pulls out the structured fields automatically — no manual retyping. On top of that: role-based login, PDF generation for billing, CSV export for reporting, and scheduled jobs for the recurring stuff nobody wants to remember to do manually. Once the chiropractic clinic (Chiro360) was live in production, I reused the same backend architecture for a second, unrelated healthcare client doing medical equipment billing — same document pipeline, different business.",
     outcome:
-      "Staff stopped retyping and started reviewing. The repetitive admin runs quietly in the background, the records live in one place, and the practice can see its own numbers without building a spreadsheet.",
+      "Two healthcare businesses run on this now, not one prototype. Staff upload a document instead of typing it out, billing PDFs and reports come out in one click, and the second client shipped faster because the hard part — the document pipeline and the auth — was already built and proven.",
     hardPart:
-      "Healthcare data is unforgiving. AI that is roughly right is worse than no AI at all, so every automated step had to be reviewable, reversible and clearly attributed to a source. I designed the automation to draft and suggest rather than silently decide, which is what made staff trust it enough to actually use it.",
+      "OCR is never perfect, and healthcare staff won't trust a system that quietly gets a number wrong on a billing document. The real work was making Textract's output easy to spot-check — clear enough that a human glances and confirms in seconds, instead of re-typing the whole form just to be safe.",
     metrics: [
-      { value: "Hours", label: "of manual admin removed each week" },
-      { value: "Auto", label: "intake summaries and routing" },
-      { value: "Role based", label: "access across the whole practice" },
-      { value: "One system", label: "records, scheduling and billing" },
+      { value: "2", label: "healthcare businesses on one backend" },
+      { value: "Textract", label: "auto-reads scanned intake & billing docs" },
+      { value: "Live", label: "in production, not a demo" },
+      { value: "1 pipeline", label: "reused end to end for the second client" },
     ],
-    stack: ["Next.js", "OpenAI", "PostgreSQL", "Automation"],
+    stack: ["NestJS", "Prisma", "PostgreSQL", "AWS Textract", "AWS S3", "Next.js"],
     highlights: [
-      "Unified CRM for records, scheduling and billing",
-      "AI-driven intake summarisation and document routing",
-      "Role-based access across the practice",
-      "Automation drafts and suggests — never decides silently",
+      "AWS Textract pipeline auto-extracts data from scanned intake and billing documents",
+      "PDF generation and CSV export for billing and reporting",
+      "Same backend architecture reused end to end for a second healthcare client",
+      "Real production deployment with live authentication, not a prototype",
     ],
   },
   {
@@ -205,6 +205,37 @@ export const caseStudies: CaseStudy[] = [
       "Short-cycle test mode billing to verify subscription loop",
       "personalVolume rank tracking fix in MLM commission engine",
       "Full staging environment with isolated DB, PM2 cluster, and subdomain",
+    ],
+  },
+  {
+    slug: "towintel",
+    number: "06",
+    client: "TOWINTEL",
+    title: "Putting a Towing Company's Dispatch on a Map",
+    type: "Dispatch / Logistics SaaS",
+    year: "2025 to present",
+    summary:
+      "A towing company in Jacksonville, FL was dispatching trucks over the radio with no shared view of who was where. Building them an admin platform that puts every truck, job and invoice on one screen.",
+    problem:
+      "Dispatch ran on radio calls and phone memory. Nobody had a live view of which truck was free, which job was in progress, or what a job should be billed once it closed. Everything lived in someone's head or a notebook.",
+    solution:
+      "A Next.js dispatch dashboard with a live map (built on Leaflet) showing every truck and active job, a job board drivers pull work from, a driver queue, and a charges panel that builds the invoice as a job closes out. It's backed by a NestJS and Prisma API on Postgres. Every screen reads and writes real data — there's no mock data left anywhere in the flow, because the company is actually using it to run their day.",
+    outcome:
+      "A dispatcher can see the whole fleet on a map instead of asking over the radio, and a job goes from created to billed inside one system. It's still actively being built out — new flows go in as the business needs them, tested against how the company actually dispatches, not a spec written up front.",
+    hardPart:
+      "Dispatch software has to be right in real time. If the map shows a truck on the wrong job, or the queue is stale by even a minute, someone's actual day breaks. The hard part wasn't any single screen — it was keeping the map, the queue and the billing state honest with each other while the underlying data keeps changing.",
+    metrics: [
+      { value: "1", label: "real towing company dispatching on it" },
+      { value: "Live", label: "map of every truck and active job" },
+      { value: "3", label: "core flows: dispatch, jobs, billing" },
+      { value: "Real data", label: "every screen, no mock data left in" },
+    ],
+    stack: ["Next.js 16", "NestJS", "Prisma", "PostgreSQL", "Leaflet", "TanStack Query"],
+    highlights: [
+      "Live Leaflet map showing every truck and active job",
+      "Driver queue and job board dispatchers use for real work",
+      "Billing and charges generated as a job closes",
+      "Built for one real towing company's day-to-day dispatch, not a demo",
     ],
   },
 ];

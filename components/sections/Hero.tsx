@@ -7,7 +7,7 @@ import Link from "next/link";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const ROTATING_WORDS = ["go live", "stay live", "ship fast", "hold up"];
+const ROTATING_WORDS = ["ships fast", "never sleeps", "just works", "outlives hype"];
 
 interface HeroProps {
   showPortrait?: boolean;
@@ -35,11 +35,8 @@ export function Hero({ showPortrait = true }: HeroProps) {
   return (
     <header id="top" className="relative overflow-hidden">
       <div
-        className="wrap relative z-10 grid items-center gap-9 lg:gap-16"
-        style={{
-          padding: "clamp(48px,5.5vw,88px) 0 clamp(56px,7vw,108px)",
-          gridTemplateColumns: showPortrait ? "minmax(0,1.05fr) minmax(0,.95fr)" : "minmax(0,1fr)",
-        }}
+        className={`wrap relative z-10 grid grid-cols-1 items-center gap-9 lg:gap-16 ${showPortrait ? "lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]" : ""}`}
+        style={{ padding: "clamp(48px,5.5vw,88px) 0 clamp(56px,7vw,108px)" }}
       >
         <div className="min-w-0">
           <AnimatedSection>

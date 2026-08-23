@@ -7,6 +7,8 @@ import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/shared/SmoothScroll";
 import { Toaster } from "react-hot-toast";
 import Script from "next/script";
+import { WhatsAppBubble } from "@/components/shared/WhatsAppBubble";
+import { PageTransition } from "@/components/shared/PageTransition";
 
 const heading = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -64,9 +66,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SmoothScroll>
           <Navbar />
-          <main>{children}</main>
+          <main>
+            <PageTransition>{children}</PageTransition>
+          </main>
           <Footer />
         </SmoothScroll>
+        <WhatsAppBubble />
         <Toaster position="top-center" toastOptions={{ duration: 5000 }} />
 
         {/* <Script

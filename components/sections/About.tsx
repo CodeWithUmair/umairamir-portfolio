@@ -47,20 +47,24 @@ export function About() {
 
             <AnimatedSection delay={0.24}>
               <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
-                My work spans a pretty wide range — MERN stack applications, DeFi
-                platforms, AI-powered tools, Shopify themes, and B2B SaaS products.
-                I&apos;ve built MLM billing systems, defence procurement platforms,
-                NFT dApps, and social scheduling tools. Not because I chase trends, but
-                because clients come with real problems and I figure out how to solve them.
+                My work spans a pretty wide range, but a pattern keeps showing up: someone
+                is running a real business on spreadsheets, radio calls or a paper form,
+                and needs it turned into software that doesn&apos;t fall over. I&apos;ve
+                built dispatch software a towing company runs its daily jobs on, fiat
+                and on-chain payment rails for an MLM platform, RWA tokenization contracts
+                across three different blockchains, and practice management CRMs for two
+                separate healthcare businesses.
               </p>
             </AnimatedSection>
 
             <AnimatedSection delay={0.3}>
               <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
-                Outside client work, I&apos;m a CS student at Virtual University and
-                actively building toward my own SaaS products. I&apos;m currently
-                learning LangChain and LangGraph to add AI agent development to my stack
-                — not for the resume bullet, but because I see where the market is going.
+                On the AI side, I&apos;m past the tutorial stage — I&apos;ve shipped a RAG
+                chat widget that reads a website&apos;s own content and answers visitor
+                questions from it, and I use LangChain and LangGraph for agent work day to
+                day, not as something I&apos;m still learning. Outside client work, I&apos;m
+                a CS student at Virtual University and I&apos;m building toward my own
+                SaaS products in whatever time is left over.
               </p>
             </AnimatedSection>
 

@@ -1,6 +1,7 @@
 // components/layout/Footer.tsx
 import Link from "next/link";
 import { Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Logo } from "@/components/shared/Logo";
 
 const exploreLinks = [
   { href: "/#services", label: "What I do" },
@@ -30,15 +31,7 @@ export function Footer() {
       <div className="wrap" style={{ paddingTop: "clamp(52px,6vw,80px)", paddingBottom: 28 }}>
         <div className="grid md:grid-cols-[1.8fr_1fr_1fr_1fr] gap-9 border-b border-background/10" style={{ paddingBottom: 40 }}>
           <div className="max-w-[38ch]">
-            <div className="flex items-center gap-2.5">
-              <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-                <path d="M15 3 L25 21 H5 Z" fill="var(--color-accent)" />
-                <path d="M15 11 L20 21 H10 Z" fill="var(--color-background)" fillOpacity="0.12" />
-              </svg>
-              <span className="font-heading text-xl font-bold text-background">
-                umair<span className="text-accent">.</span>
-              </span>
-            </div>
+            <Logo markSize={28} wordClassName="text-xl text-background" />
             <p className="text-[15.5px] leading-relaxed mt-3.5 text-background/55">
               AI and blockchain engineer. I build agents, RAG pipelines and RWA
               tokenization platforms that run in production for clients worldwide.
@@ -87,7 +80,7 @@ export function Footer() {
 
         <div
           aria-hidden="true"
-          className="mt-14 mb-3.5 font-heading font-extrabold text-background/[0.06] whitespace-nowrap"
+          className="mt-14 mb-3.5 font-heading font-extrabold text-background/6 whitespace-nowrap"
           style={{ fontSize: "clamp(3.25rem,12vw,9.375rem)", lineHeight: 0.86, letterSpacing: "-0.04em" }}
         >
           umair

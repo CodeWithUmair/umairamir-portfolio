@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { Logo } from "@/components/shared/Logo";
 
 const links = [
   { href: "/#services", label: "What I do" },
@@ -30,12 +31,8 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6">
         <nav className="nav mx-auto" style={{ maxWidth: 1180 }}>
-          <Link href="/" className="nav-brand inline-flex items-center gap-2.5">
-            <svg width="24" height="24" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-              <path d="M15 3 L25 21 H5 Z" fill="var(--color-accent)" />
-              <path d="M15 11 L20 21 H10 Z" fill="var(--color-foreground)" />
-            </svg>
-            umair<span className="text-accent">.</span>
+          <Link href="/" className="nav-brand">
+            <Logo markSize={28} wordClassName="text-[19px]" />
           </Link>
 
           <div className="hidden lg:flex items-center gap-1">

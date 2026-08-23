@@ -28,10 +28,10 @@ export function ScrollToTop() {
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="fixed bottom-8 right-6 z-50 w-10 h-10 flex items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:text-foreground hover:border-border-strong hover:bg-card-hover transition-all duration-200"
-          style={{ backdropFilter: "blur(8px)" }}
+          className="fixed right-6 z-40 grid size-11 place-items-center rounded-full border-2 border-foreground bg-card text-foreground shadow-brutal-sm transition-all duration-150 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-none"
+          style={{ bottom: 96 }}
         >
-          <ArrowUp size={15} />
+          <ArrowUp size={17} />
         </motion.button>
       )}
     </AnimatePresence>

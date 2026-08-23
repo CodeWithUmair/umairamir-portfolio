@@ -5,12 +5,15 @@ import { useState } from "react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
   Mail, Github, Linkedin, Twitter, ArrowUpRight,
-  Briefcase, Send, Loader2,
+  Briefcase, Send, Loader2, MessageCircle,
 } from "lucide-react";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { NotifyError, NotifySuccess } from "@/components/shared/Toaster";
 
+const WHATSAPP_NUMBER = "923168946190";
+
 const socials = [
+  { label: "WhatsApp", value: "+92 316 8946190", href: `https://wa.me/${WHATSAPP_NUMBER}`, icon: MessageCircle, highlight: true },
   { label: "Email", value: "codewithumair867@gmail.com", href: "mailto:codewithumair867@gmail.com", icon: Mail },
   { label: "GitHub", value: "github.com/CodeWithUmair", href: "https://github.com/CodeWithUmair", icon: Github },
   { label: "LinkedIn", value: "linkedin.com/in/umair-amir", href: "https://www.linkedin.com/in/umair-amir/", icon: Linkedin },
@@ -26,15 +29,8 @@ const needOptions = [
   { label: "Full time role", value: "Full time role" },
 ];
 
-const budgetOptions = [
-  { label: "Under $2k", value: "Under $2k" },
-  { label: "$2k to $5k", value: "$2k to $5k" },
-  { label: "$5k to $15k", value: "$5k to $15k" },
-  { label: "$15k plus", value: "$15k plus" },
-];
-
 export function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", subject: "", budget: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [loading, setLoading] = useState(false);
 
   const set = (k: "name" | "email" | "message") =>
@@ -54,7 +50,7 @@ export function Contact() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
-      setForm({ name: "", email: "", subject: "", budget: "", message: "" });
+      setForm({ name: "", email: "", subject: "", message: "" });
       NotifySuccess("Message sent! I'll get back to you within 24 hours.");
     } catch (err: unknown) {
       NotifyError(err instanceof Error ? err.message : "Please try again or email me directly.");
@@ -107,16 +103,6 @@ export function Contact() {
               </div>
 
               <div className="field">
-                <label>Budget</label>
-                <SegmentedControl
-                  name="budget"
-                  options={budgetOptions}
-                  value={form.budget}
-                  onChange={(v) => setForm((f) => ({ ...f, budget: v }))}
-                />
-              </div>
-
-              <div className="field">
                 <label>The problem</label>
                 <textarea
                   className="input"
@@ -143,31 +129,35 @@ export function Contact() {
           {/* ── Social links + availability ── */}
           <AnimatedSection delay={0.14} className="flex flex-col gap-3.5">
             {socials.map((s) => {
-              const isUpwork = s.label === "Upwork";
+              const highlight = "highlight" in s && s.highlight;
+              const Icon = s.icon;
               return (
                 <a
                   key={s.label}
                   href={s.href}
                   target={s.href.startsWith("mailto") ? undefined : "_blank"}
                   rel="noopener noreferrer"
-                  className={`group flex items-center justify-between gap-4 border-2 border-foreground p-5 transition-all duration-150 hover:translate-x-0.75 hover:translate-y-0.75 ${isUpwork ? "bg-accent text-accent-foreground shadow-brutal hover:shadow-brutal-sm" : "bg-card text-foreground shadow-brutal-sm hover:shadow-none"
+                  className={`group flex items-center justify-between gap-4 border-2 border-foreground p-5 transition-all duration-150 hover:translate-x-0.75 hover:translate-y-0.75 ${highlight ? "bg-accent text-accent-foreground shadow-brutal hover:shadow-brutal-sm" : "bg-card text-foreground shadow-brutal-sm hover:shadow-none"
                     }`}
                   style={{ borderRadius: "var(--radius-md)" }}
                 >
-                  <span className="min-w-0">
-                    <span className={`block text-xs uppercase tracking-wide font-mono ${isUpwork ? "opacity-80" : "text-foreground/55"}`}>
-                      {s.label}
+                  <span className="min-w-0 flex items-center gap-3">
+                    <Icon size={18} className={highlight ? "shrink-0" : "shrink-0 text-accent"} />
+                    <span className="min-w-0">
+                      <span className={`block text-xs uppercase tracking-wide font-mono ${highlight ? "opacity-80" : "text-foreground/55"}`}>
+                        {s.label}
+                      </span>
+                      <span className="block font-heading text-[17px] font-bold mt-1 truncate">{s.value}</span>
                     </span>
-                    <span className="block font-heading text-[17px] font-bold mt-1 truncate">{s.value}</span>
                   </span>
-                  <ArrowUpRight size={19} className={isUpwork ? "shrink-0" : "shrink-0 text-accent"} />
+                  <ArrowUpRight size={19} className={highlight ? "shrink-0" : "shrink-0 text-accent"} />
                 </a>
               );
             })}
 
             <div className="flex items-center gap-2.5 px-6 py-4 text-[14.5px] text-foreground/62">
               <span className="w-2.25 h-2.25 rounded-full bg-accent animate-pulse" />
-              Replying within 24 hours, Karachi time
+              Replying within 24 hours
             </div>
           </AnimatedSection>
         </div>
