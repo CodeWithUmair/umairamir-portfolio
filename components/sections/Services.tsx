@@ -13,7 +13,7 @@ export function Services() {
           </h2>
         </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {services.map((service, i) => (
             <AnimatedSection key={service.title} delay={i * 0.07}>
               <div className="card h-full p-6">

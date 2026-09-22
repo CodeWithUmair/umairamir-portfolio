@@ -19,7 +19,7 @@ export function Testimonials({ show = true }: TestimonialsProps) {
           </h2>
         </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {testimonials.map((t, i) => (
             <AnimatedSection key={t.name} delay={i * 0.07}>
               <figure className="card h-full p-7 m-0">

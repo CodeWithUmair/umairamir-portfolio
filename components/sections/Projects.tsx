@@ -23,7 +23,7 @@ export function Projects() {
           </AnimatedSection>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {featured.map((project, i) => (
             <AnimatedSection key={project.slug} delay={i * 0.07}>
               <Link

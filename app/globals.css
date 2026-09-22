@@ -518,8 +518,9 @@
   }
 
   .seg {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
+    width: 100%;
     overflow: hidden;
     border: 2px solid var(--color-foreground);
     border-radius: var(--radius-full);

@@ -55,7 +55,7 @@ export function Experience() {
         <div className="flex flex-col">
           {experiences.map((exp, i) => (
             <AnimatedSection key={exp.org} delay={i * 0.07}>
-              <div className="grid md:grid-cols-[250px_1fr] gap-6 md:gap-14 border-t-2 border-foreground" style={{ padding: "38px 0" }}>
+              <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-6 md:gap-14 border-t-2 border-foreground" style={{ padding: "38px 0" }}>
                 <div>
                   <div className="text-[14.5px] font-bold text-accent-700">{exp.period}</div>
                   <div className="text-[13px] text-foreground/55 mt-1.5">{exp.type}</div>
@@ -63,7 +63,7 @@ export function Experience() {
                 <div>
                   <h3 className="text-[28px]">{exp.role}</h3>
                   <div className="text-[15.5px] font-bold text-accent-2-700 mt-1.5">{exp.org}</div>
-                  <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2.5 mt-4.5 list-none p-0">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 mt-4.5 list-none p-0">
                     {exp.points.map((pt) => (
                       <li key={pt} className="relative pl-5.5 text-[15.5px] leading-snug text-foreground/80">
                         <span className="absolute left-0 top-2 w-2 h-2 rounded-full bg-accent" />

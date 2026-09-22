@@ -29,7 +29,7 @@ export function Footer() {
   return (
     <footer className="border-t-2 border-foreground bg-foreground text-background/75 overflow-hidden">
       <div className="wrap" style={{ paddingTop: "clamp(52px,6vw,80px)", paddingBottom: 28 }}>
-        <div className="grid md:grid-cols-[1.8fr_1fr_1fr_1fr] gap-9 border-b border-background/10" style={{ paddingBottom: 40 }}>
+        <div className="grid grid-cols-1 md:grid-cols-[1.8fr_1fr_1fr_1fr] gap-9 border-b border-background/10" style={{ paddingBottom: 40 }}>
           <div className="max-w-[38ch]">
             <Logo markSize={28} wordClassName="text-xl text-background" />
             <p className="text-[15.5px] leading-relaxed mt-3.5 text-background/55">

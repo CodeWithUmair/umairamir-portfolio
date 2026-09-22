@@ -73,7 +73,7 @@ export function Contact() {
           </p>
         </AnimatedSection>
 
-        <div className="grid lg:grid-cols-[1.2fr_.8fr] gap-8 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_.8fr] gap-8 lg:gap-16 items-start">
           {/* ── Form ── */}
           <AnimatedSection delay={0.08}>
             <form
@@ -81,7 +81,7 @@ export function Contact() {
               className="flex flex-col gap-5 border-2 border-foreground bg-card p-9 shadow-brutal"
               style={{ borderRadius: "var(--radius-lg)" }}
             >
-              <div className="grid sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="field">
                   <label>Name</label>
                   <input className="input" type="text" placeholder="Your name" value={form.name} onChange={set("name")} required />

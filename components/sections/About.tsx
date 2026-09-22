@@ -12,9 +12,9 @@ export function About() {
   return (
     <section id="about" className="section-pad border-t-2 border-foreground">
       <div className="wrap">
-        <div className="grid lg:grid-cols-12 gap-16 lg:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
           {/* Left: label + tags */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 min-w-0">
             <AnimatedSection>
               <p className="section-label mb-8">About</p>
               <div className="flex flex-wrap gap-2">
@@ -28,7 +28,7 @@ export function About() {
           </div>
 
           {/* Right: bio */}
-          <div className="lg:col-span-8 space-y-6">
+          <div className="lg:col-span-8 space-y-6 min-w-0">
             <AnimatedSection delay={0.1}>
               <h2 className="font-heading font-extrabold text-3xl md:text-4xl text-foreground leading-[1.04] tracking-[-0.025em]">
                 I write code that gets used by real people, for real businesses.

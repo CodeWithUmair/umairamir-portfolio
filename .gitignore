@@ -35,3 +35,7 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Codebase dumps (can contain secrets — never commit)
+codebase.md
+generate-codebase.cjs

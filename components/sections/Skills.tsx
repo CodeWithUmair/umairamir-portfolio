@@ -28,7 +28,7 @@ export function Skills() {
           </h2>
         </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-14 gap-y-9">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-14 gap-y-9">
           {skillCategories.map((group, i) => (
             <AnimatedSection key={group.name} delay={i * 0.07}>
               <div className="border-t-2 border-foreground pt-5">

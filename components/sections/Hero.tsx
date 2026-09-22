@@ -50,9 +50,9 @@ export function Hero({ showPortrait = true }: HeroProps) {
           </AnimatedSection>
 
           <AnimatedSection delay={0.06}>
-            <h1 className="font-heading font-extrabold text-[clamp(44px,5vw,76px)] leading-[0.98] tracking-[-0.035em] m-0">
+            <h1 className="font-heading font-extrabold text-[clamp(34px,8vw,76px)] leading-[0.98] tracking-[-0.035em] m-0">
               <span className="block">I build software that</span>
-              <span className="block relative whitespace-nowrap" style={{ minHeight: "1.04em" }}>
+              <span className="block relative" style={{ minHeight: "1.04em" }}>
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={word}
@@ -125,7 +125,7 @@ export function Hero({ showPortrait = true }: HeroProps) {
             ))}
 
             <div
-              className="absolute -top-4 -right-2.5 flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-3.5 py-2 shadow-brutal-sm"
+              className="absolute top-2 right-2 flex items-center gap-2 rounded-full border-2 border-foreground bg-card px-3.5 py-2 shadow-brutal-sm"
               style={{ animation: "floaty 4s ease-in-out infinite" }}
             >
               <span className="size-2 rounded-full bg-accent" style={{ animation: "pulsey 1.8s ease-in-out infinite" }} />

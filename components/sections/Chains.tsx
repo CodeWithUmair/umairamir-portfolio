@@ -24,7 +24,7 @@ export function Chains() {
           </p>
         </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {chains.map((chain, i) => {
             const badge = badgeStyles[chain.sym] ?? { bg: "var(--color-accent-200)", fg: "var(--color-accent-900)" };
             return (
