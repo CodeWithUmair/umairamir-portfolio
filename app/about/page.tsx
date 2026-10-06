@@ -6,8 +6,7 @@ import { Skills } from "@/components/sections/Skills";
 import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = {
-  title: "About",
-  description:
+  title: "About",  description:
     "Full-stack developer based in Pakistan. 4+ years building MERN apps, Web3 platforms, and AI integrations.",
 };
 

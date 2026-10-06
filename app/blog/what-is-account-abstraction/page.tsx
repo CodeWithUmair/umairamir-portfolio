@@ -3,16 +3,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { SITE_NAME, SITE_URL, jsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "What Is Account Abstraction? — Umair Amir",
+  title: "What Is Account Abstraction?",
   description:
     "ERC-4337 breaks the traditional EOA model. Here's what account abstraction actually means, how it works under the hood, and why it matters.",
+  openGraph: {
+    type: "article",
+    title: "What Is Account Abstraction? — Umair Amir",
+    description:
+      "ERC-4337 breaks the traditional EOA model. Here's what account abstraction actually means, how it works under the hood, and why it matters.",
+    authors: ["Umair Amir"],
+  },
+};
+
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: "What Is Account Abstraction?",
+  description:
+    "ERC-4337 breaks the traditional EOA model. Here's what account abstraction actually means, how it works under the hood, and why it matters.",
+  mainEntityOfPage: `${SITE_URL}/blog/what-is-account-abstraction`,
+  author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
 };
 
 export default function AccountAbstractionPost() {
   return (
     <div className="pt-28 pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleLd) }}
+      />
       <div className="wrap max-w-2xl">
         {/* Back */}
         <AnimatedSection className="mb-12">

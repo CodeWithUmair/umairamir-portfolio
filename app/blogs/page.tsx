@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 
 export const metadata: Metadata = {
-  title: "Blog — Umair Amir",
+  title: "Blog",
   description: "Writing on Web3, full-stack development, and building products.",
 };
 

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import ProjectsClient from "./ProjectsClient";
 
 export const metadata: Metadata = {
-  title: "Projects — Umair Amir",
+  title: "Projects",
   description:
     "All projects built by Umair Amir — MERN, Web3, AI integrations, Shopify, and more.",
 };

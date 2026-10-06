@@ -8,7 +8,7 @@ import { ImageSlot } from "@/components/shared/ImageSlot";
 import { CtaBand } from "@/components/shared/CtaBand";
 
 export const metadata: Metadata = {
-  title: "Case Studies — Umair Amir",
+  title: "Case Studies",
   description:
     "Real builds told properly. What was broken, the decisions made, what shipped, and what changed for the business afterwards.",
 };

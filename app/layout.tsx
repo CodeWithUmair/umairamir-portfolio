@@ -9,6 +9,7 @@ import { Toaster } from "react-hot-toast";
 import Script from "next/script";
 import { WhatsAppBubble } from "@/components/shared/WhatsAppBubble";
 import { PageTransition } from "@/components/shared/PageTransition";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const heading = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -29,24 +30,33 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Umair Amir: Full-Stack AI Developer",
+  title: {
+    default: "Umair Amir: Full-Stack AI Developer",
+    template: "%s — Umair Amir",
+  },
   description:
     "Full-stack developer specializing in MERN, Web3, and AI integrations. Building production-grade apps for clients worldwide. Based in Pakistan.",
-  metadataBase: new URL("https://umairamir.com"),
+  metadataBase: new URL(SITE_URL),
+  // "./" resolves against each page's own path, so every route gets a self-referencing canonical.
+  alternates: { canonical: "./" },
   keywords: ["Full-Stack Developer", "MERN Stack", "Web3 Developer", "Next.js", "React", "Node.js", "Blockchain", "Pakistan"],
   openGraph: {
     title: "Umair Amir: Full-Stack AI Developer",
     description: "Full-stack developer specializing in MERN, Web3, and AI integrations.",
-    url: "https://umairamir.com",
-    siteName: "Umair Amir",
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
+    creator: "@Umair__Amir",
     title: "Umair Amir: Full-Stack AI Developer",
     description: "Full-stack developer specializing in MERN, Web3, and AI integrations.",
   },
+  // Set NEXT_PUBLIC_GSC_VERIFICATION to the token from Search Console's "HTML tag" method (optional).
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
   robots: {
     index: true,
     follow: true,
