@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { caseStudies } from "@/lib/data/caseStudies";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { TiltTile } from "@/components/shared/TiltTile";
 
 const TILES = [
   "bg-foreground text-background",
@@ -26,16 +27,23 @@ export function Projects() {
         {caseStudies.map((cs, i) => (
           <AnimatedSection key={cs.slug} delay={(i % 2) * 0.08}>
             <Link href={`/case-studies#${cs.slug}`} className="group block text-foreground no-underline hover:text-foreground">
-              <div
-                className={`flex min-h-[220px] flex-col justify-between rounded-3xl border-2 border-foreground p-7 transition-transform duration-300 group-hover:-translate-y-1 md:h-[260px] ${TILES[i % TILES.length]}`}
+              <TiltTile
+                className={`flex min-h-[220px] flex-col justify-between rounded-3xl border-2 border-foreground p-7 md:h-[260px] ${TILES[i % TILES.length]}`}
               >
-                <div className="text-[12.5px] font-semibold uppercase tracking-[0.08em]">
+                <div className="relative text-[12.5px] font-semibold uppercase tracking-[0.08em]">
                   {cs.client} · {cs.year}
                 </div>
-                <div className="max-w-[15em] font-heading text-[clamp(28px,3vw,38px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
-                  {cs.title}
+                <div className="relative max-w-[540px]">
+                  <div className="font-heading text-[clamp(28px,3vw,38px)] font-extrabold leading-[1.02] tracking-[-0.03em]">{cs.title}</div>
+                  {cs.metrics[1] && (
+                    <div className="mt-0 max-h-0 overflow-hidden text-[13.5px] font-semibold opacity-0 transition-all duration-300 group-hover:mt-3 group-hover:max-h-14 group-hover:opacity-100">
+                      <span className="inline-block rounded-full border-2 border-current px-3.5 py-1">
+                        {cs.metrics[1].value} · {cs.metrics[1].label}
+                      </span>
+                    </div>
+                  )}
                 </div>
-              </div>
+              </TiltTile>
               <p className="mt-4.5 line-clamp-3 max-w-[54ch] text-[16.5px] leading-[1.55] text-foreground/78">{cs.summary}</p>
             </Link>
           </AnimatedSection>

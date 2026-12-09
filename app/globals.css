@@ -688,6 +688,13 @@ main {
   0%, 94%, 100% { transform: scaleY(1); }
   97% { transform: scaleY(0.08); }
 }
+@keyframes mascot-cheer {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-14px); }
+  50% { transform: translateY(0); }
+  70% { transform: translateY(-8px); }
+}
+.mascot-cheer { animation: mascot-cheer 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2; }
 @keyframes mascot-pop {
   from { opacity: 0; transform: translateY(14%) scale(0.94); }
 }

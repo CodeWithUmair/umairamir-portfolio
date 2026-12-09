@@ -8,6 +8,7 @@ import {
   Briefcase, Send, Loader2, MessageCircle,
 } from "lucide-react";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { Mascot } from "@/components/shared/Mascot";
 import { NotifyError, NotifySuccess } from "@/components/shared/Toaster";
 
 const WHATSAPP_NUMBER = "923168946190";
@@ -32,6 +33,8 @@ const needOptions = [
 export function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [loading, setLoading] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [cheer, setCheer] = useState(false);
 
   const set = (k: "name" | "email" | "message") =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -52,6 +55,8 @@ export function Contact() {
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
       setForm({ name: "", email: "", subject: "", message: "" });
       NotifySuccess("Message sent! I'll get back to you within 24 hours.");
+      setCheer(true);
+      setTimeout(() => setCheer(false), 2600);
     } catch (err: unknown) {
       NotifyError(err instanceof Error ? err.message : "Please try again or email me directly.");
     } finally {
@@ -95,8 +100,13 @@ export function Contact() {
             </div>
           </AnimatedSection>
 
-          <AnimatedSection delay={0.1}>
+          <AnimatedSection delay={0.1} className="relative lg:mt-24">
+            <div className="pointer-events-none absolute bottom-full right-8 hidden w-[130px] lg:block">
+              <Mascot className="block h-auto w-full" onDark mood={cheer ? "cheer" : "idle"} gaze={focused ? { x: -0.7, y: 0.9 } : null} />
+            </div>
             <form
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
               onSubmit={handleSubmit}
               className="flex flex-col gap-5 border-2 border-background bg-background p-8 text-foreground"
               style={{ borderRadius: "var(--radius-lg)", boxShadow: "6px 6px 0 0 var(--color-accent)" }}
