@@ -2,10 +2,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Clock, Calendar, User } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/data/projects";
 import { getProjectDetail } from "@/lib/data/projectDetails";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { CtaBand } from "@/components/shared/CtaBand";
+import { LogoMark } from "@/components/shared/Logo";
+import { Mascot } from "@/components/shared/Mascot";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,237 +33,154 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const base = projects.find((p) => p.slug === slug);
+  const index = projects.findIndex((p) => p.slug === slug);
+  const base = projects[index];
   if (!base) notFound();
 
   const detail = getProjectDetail(slug);
+  const next = projects[(index + 1) % projects.length];
+  const facts = [
+    { label: "Role", value: detail?.role },
+    { label: "Duration", value: detail?.duration },
+    { label: "Year", value: base.year },
+  ].filter((f) => f.value);
 
   return (
-    <div className="pt-28 pb-24">
-      <div className="wrap">
-        {/* Back */}
-        <AnimatedSection className="mb-12">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
+    <div>
+      <div className="wrap relative" style={{ paddingTop: "clamp(40px,5vw,80px)" }}>
+        <AnimatedSection>
+          <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
             <ArrowLeft size={14} />
             All projects
           </Link>
         </AnimatedSection>
 
-        {/* Hero */}
-        <div className="grid lg:grid-cols-12 gap-12 mb-16">
-          <div className="lg:col-span-8">
-            <AnimatedSection>
-              <div className="flex items-center gap-3 mb-5 flex-wrap">
-                <span
-                  className="text-xs font-medium px-3 py-1 rounded-full"
-                  style={{
-                    background: `${base.accent}18`,
-                    color: base.accent,
-                    border: `1px solid ${base.accent}30`,
-                  }}
-                >
-                  {base.type}
-                </span>
-                <span className="text-xs text-muted-foreground">{base.year}</span>
+        <div className="mt-6 grid grid-cols-1 items-end gap-8 lg:grid-cols-[1.4fr_.6fr]">
+          <div>
+            <AnimatedSection delay={0.08}>
+              <div className="mb-5 flex flex-wrap items-center gap-3">
+                <span className="tag tag-accent">{base.type}</span>
+                <span className="text-sm text-foreground/55">{base.year}</span>
               </div>
-              <h1 className="font-heading font-bold text-4xl md:text-5xl text-foreground leading-tight mb-6">
-                {base.title}
-              </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                {detail?.summary ?? base.description}
-              </p>
+              <h1 className="m-0 text-[clamp(44px,6vw,84px)] leading-[0.98] tracking-[-0.035em]">{base.title}</h1>
+              <p className="mt-6 max-w-[58ch] text-xl leading-relaxed text-foreground/82">{detail?.summary ?? base.description}</p>
             </AnimatedSection>
           </div>
-
-          {/* Meta sidebar */}
-          <div className="lg:col-span-4">
-            <AnimatedSection delay={0.12}>
-              <div className="rounded-2xl border border-border bg-card p-6 space-y-5">
-                {detail?.role && (
-                  <div className="flex items-start gap-3">
-                    <User size={15} className="text-muted-foreground mt-0.5 shrink-0" />
-                    <div>
-                      <p className="text-xs text-muted-foreground mb-1">Role</p>
-                      <p className="text-sm text-foreground">{detail.role}</p>
-                    </div>
-                  </div>
-                )}
-                {detail?.duration && (
-                  <div className="flex items-start gap-3">
-                    <Clock size={15} className="text-muted-foreground mt-0.5 shrink-0" />
-                    <div>
-                      <p className="text-xs text-muted-foreground mb-1">Duration</p>
-                      <p className="text-sm text-foreground">{detail.duration}</p>
-                    </div>
-                  </div>
-                )}
-                <div className="flex items-start gap-3">
-                  <Calendar size={15} className="text-muted-foreground mt-0.5 shrink-0" />
-                  <div>
-                    <p className="text-xs text-muted-foreground mb-1">Year</p>
-                    <p className="text-sm text-foreground">{base.year}</p>
-                  </div>
-                </div>
-                {base.url && (
-                  <div className="pt-3 border-t border-border">
-                    <a
-                      href={base.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 text-sm text-accent hover:underline"
-                    >
-                      Live project
-                      <ArrowUpRight
-                        size={13}
-                        className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                      />
-                    </a>
-                  </div>
-                )}
-              </div>
-            </AnimatedSection>
+          <div className="mascot-pop hidden w-[240px] justify-self-end lg:block">
+            <Mascot className="block h-auto w-full" />
           </div>
         </div>
 
-        {/* Colored banner strip */}
-        <AnimatedSection>
+        <AnimatedSection delay={0.14} className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_340px]">
           <div
-            className="rounded-2xl h-40 mb-16 border border-border"
-            style={{
-              background: `linear-gradient(135deg, ${base.bgFrom ?? "var(--color-card)"} 0%, ${base.bgTo ?? "var(--color-card)"} 100%)`,
-            }}
-          />
+            className="relative overflow-hidden border-2 border-foreground shadow-brutal"
+            style={{ borderRadius: 22, aspectRatio: "16/10", backgroundImage: `linear-gradient(135deg, ${base.bgFrom}, ${base.bgTo})` }}
+          >
+            <LogoMark size={220} className="absolute -bottom-8 -right-6 opacity-95" />
+            <div className="absolute left-7 top-6 max-w-[12em] font-heading text-[clamp(32px,4vw,52px)] font-extrabold leading-none tracking-[-0.03em] text-white">{base.metric ?? base.type}</div>
+            {base.metricLabel && <div className="absolute bottom-6 left-7 max-w-[24ch] text-sm text-white/85">{base.metricLabel}</div>}
+          </div>
+          <div className="flex flex-col gap-5 rounded-3xl bg-foreground p-7 text-background">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <div className="text-[12.5px] text-background/65">{f.label}</div>
+                <div className="mt-1 text-[16px] font-semibold">{f.value}</div>
+              </div>
+            ))}
+            {base.url && (
+              <a href={base.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-1 text-[15px]" style={{ boxShadow: "none", borderColor: "var(--color-accent)" }}>
+                Live project <ArrowUpRight size={15} />
+              </a>
+            )}
+          </div>
         </AnimatedSection>
+      </div>
 
-        {detail ? (
-          <>
-            {/* Overview */}
-            <AnimatedSection className="mb-16">
-              <h2 className="font-heading font-semibold text-2xl text-foreground mb-5">
-                Overview
-              </h2>
-              <p className="text-muted-foreground leading-relaxed text-base max-w-3xl">
-                {detail.overview}
-              </p>
+      {detail ? (
+        <>
+          <section className="wrap" style={{ paddingTop: "clamp(64px,8vw,100px)" }}>
+            <AnimatedSection className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-16">
+              <h2 className="m-0 text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.035em]">What this was about.</h2>
+              <p className="m-0 text-lg leading-[1.6] text-foreground/78">{detail.overview}</p>
             </AnimatedSection>
+          </section>
 
-            {/* Features */}
-            <AnimatedSection className="mb-16">
-              <h2 className="font-heading font-semibold text-2xl text-foreground mb-8">
-                What I built
-              </h2>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {detail.features.map((f, i) => (
-                  <AnimatedSection key={f.title} delay={i * 0.07}>
-                    <div className="rounded-xl border border-border bg-card p-5 h-full">
-                      <div className="flex items-center gap-2 mb-3">
-                        <span
-                          className="w-1.5 h-1.5 rounded-full shrink-0"
-                          style={{ background: detail.accent }}
-                        />
-                        <p className="font-medium text-sm text-foreground">{f.title}</p>
-                      </div>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {f.description}
-                      </p>
-                    </div>
-                  </AnimatedSection>
-                ))}
-              </div>
+          <section className="wrap" style={{ paddingTop: "clamp(64px,8vw,100px)" }}>
+            <AnimatedSection>
+              <h2 className="mb-10 text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.035em]">What I built.</h2>
             </AnimatedSection>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {detail.features.map((f, i) => (
+                <AnimatedSection key={f.title} delay={Math.min(i, 5) * 0.06}>
+                  <div className="card h-full p-7">
+                    <LogoMark size={32} />
+                    <h3 className="mt-4 text-[24px] leading-[1.05]">{f.title}</h3>
+                    <p className="m-0 text-[15.5px] leading-[1.55] text-foreground/78">{f.description}</p>
+                  </div>
+                </AnimatedSection>
+              ))}
+            </div>
+          </section>
 
-            {/* Challenges */}
-            <AnimatedSection className="mb-16">
-              <h2 className="font-heading font-semibold text-2xl text-foreground mb-8">
-                Challenges solved
-              </h2>
-              <div className="space-y-4 max-w-3xl">
-                {detail.challenges.map((c, i) => (
-                  <AnimatedSection key={i} delay={i * 0.06}>
-                    <div className="flex items-start gap-4 rounded-xl border border-border bg-card p-5">
-                      <span
-                        className="font-heading font-bold text-2xl shrink-0 leading-none"
-                        style={{ color: `${detail.accent}35` }}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <p className="text-sm text-muted-foreground leading-relaxed pt-1">
-                        {c}
-                      </p>
-                    </div>
-                  </AnimatedSection>
-                ))}
-              </div>
+          <section className="wrap" style={{ paddingTop: "clamp(64px,8vw,100px)" }}>
+            <AnimatedSection className="rounded-[28px] bg-foreground p-8 text-background md:p-14">
+              <h2 className="mb-8 text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.035em] text-background">Problems I had to solve.</h2>
+              {detail.challenges.map((c, i) => (
+                <div key={i} className="flex items-start gap-5 border-t border-background/25 py-5">
+                  <LogoMark size={22} className="mt-1" />
+                  <p className="m-0 text-[17px] leading-relaxed">{c}</p>
+                </div>
+              ))}
             </AnimatedSection>
+          </section>
 
-            {/* Stack */}
-            <AnimatedSection className="mb-16">
-              <h2 className="font-heading font-semibold text-2xl text-foreground mb-8">
-                Tech stack
-              </h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {detail.stack.map((s) => (
-                  <div key={s.category} className="rounded-xl border border-border bg-card p-5">
-                    <p
-                      className="text-xs font-semibold uppercase tracking-wider mb-3"
-                      style={{ color: detail.accent }}
-                    >
-                      {s.category}
-                    </p>
+          <section className="wrap" style={{ paddingTop: "clamp(64px,8vw,100px)" }}>
+            <AnimatedSection>
+              <h2 className="mb-8 text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.035em]">The stack.</h2>
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                {detail.stack.map((st) => (
+                  <div key={st.category}>
+                    <div className="mb-3.5 text-[15px] font-bold">{st.category}</div>
                     <div className="flex flex-wrap gap-2">
-                      {s.items.map((item) => (
-                        <span key={item} className="tag text-[11px] px-2 py-1">
-                          {item}
-                        </span>
+                      {st.items.map((item) => (
+                        <span key={item} className="tag">{item}</span>
                       ))}
                     </div>
                   </div>
                 ))}
               </div>
             </AnimatedSection>
-          </>
-        ) : (
-          /* Fallback for projects without detail data */
-          <AnimatedSection className="mb-16">
-            <div className="rounded-2xl border border-border bg-card p-8">
-              <p className="text-xs text-muted-foreground uppercase tracking-wider mb-4">
-                Tech Stack
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {base.tags.map((tag) => (
-                  <span key={tag} className="tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+          </section>
+        </>
+      ) : (
+        <section className="wrap" style={{ paddingTop: "clamp(64px,8vw,100px)" }}>
+          <AnimatedSection>
+            <h2 className="mb-6 text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.035em]">The stack.</h2>
+            <div className="flex flex-wrap gap-2">
+              {base.tags.map((tag) => (
+                <span key={tag} className="tag">{tag}</span>
+              ))}
             </div>
           </AnimatedSection>
-        )}
+        </section>
+      )}
 
-        {/* CTA */}
+      <section className="wrap" style={{ paddingBlock: "clamp(64px,8vw,100px)" }}>
         <AnimatedSection>
-          <div className="rounded-2xl border border-border bg-card p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div>
-              <p className="font-heading font-semibold text-lg text-foreground mb-1">
-                Need something built?
-              </p>
-              <p className="text-sm text-muted-foreground">
-                I&apos;m open to new projects. Let&apos;s talk about what you&apos;re building.
-              </p>
-            </div>
-            <a
-              href="mailto:codewithumair867@gmail.com"
-              className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-accent-foreground text-sm font-medium hover:bg-accent/90 transition-all duration-200"
-            >
-              Get in touch
-              <ArrowUpRight size={14} />
-            </a>
-          </div>
+          <Link
+            href={`/project/${next.slug}`}
+            className="card flex items-center justify-between gap-6 bg-accent px-8 py-9 text-foreground no-underline hover:text-foreground md:px-11"
+          >
+            <span>
+              <span className="mb-2 block text-sm font-bold">Next project</span>
+              <span className="block font-heading text-[clamp(32px,4vw,48px)] font-extrabold leading-none tracking-[-0.03em]">{next.title}</span>
+            </span>
+            <span className="font-heading text-5xl font-extrabold">→</span>
+          </Link>
         </AnimatedSection>
-      </div>
+      </section>
+
+      <CtaBand title="Got a project like this one?" secondaryLabel="All projects →" secondaryHref="/projects" />
     </div>
   );
 }

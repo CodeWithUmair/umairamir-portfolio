@@ -4,15 +4,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 
 const links = [
-  { href: "/#services", label: "What I do" },
   { href: "/#work", label: "Work" },
-  { href: "/#chains", label: "Chains" },
-  { href: "/#experience", label: "Experience" },
+  { href: "/#services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/about", label: "About" },
@@ -21,7 +19,13 @@ const links = [
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const pathname = usePathname();
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setHidden(y > (scrollY.getPrevious() ?? 0) && y > 140 && !menuOpen);
+  });
 
   useEffect(() => {
     setMenuOpen(false);
@@ -29,7 +33,12 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6">
+      <motion.header
+        animate={{ y: hidden ? "-130%" : 0 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        onFocusCapture={() => setHidden(false)}
+        className="sticky top-0 z-50 px-4 pt-4 sm:px-6"
+      >
         <nav className="nav mx-auto" style={{ maxWidth: 1180 }}>
           <Link href="/" className="nav-brand">
             <Logo markSize={28} wordClassName="text-[19px]" />
@@ -44,7 +53,7 @@ export function Navbar() {
           </div>
 
           <Link href="/#contact" className="btn btn-primary hidden lg:inline-flex ml-1">
-            Hire me
+            Let&apos;s talk
           </Link>
 
           <button
@@ -56,7 +65,7 @@ export function Navbar() {
             {menuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </nav>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
         {menuOpen && (
@@ -83,7 +92,7 @@ export function Navbar() {
               className="btn btn-primary btn-block text-center mt-2"
               onClick={() => setMenuOpen(false)}
             >
-              Hire me
+              Let&apos;s talk
             </Link>
           </motion.div>
         )}

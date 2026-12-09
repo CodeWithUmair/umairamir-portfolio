@@ -4,9 +4,8 @@ import { Github, Linkedin, Twitter, Mail } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 
 const exploreLinks = [
-  { href: "/#services", label: "What I do" },
+  { href: "/#services", label: "Services" },
   { href: "/#work", label: "Work" },
-  { href: "/#chains", label: "Chains" },
   { href: "/#experience", label: "Experience" },
 ];
 
@@ -27,7 +26,7 @@ const connectLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t-2 border-foreground bg-foreground text-background/75 overflow-hidden">
+    <footer className="border-t border-background/20 bg-foreground text-background/75 overflow-hidden">
       <div className="wrap" style={{ paddingTop: "clamp(52px,6vw,80px)", paddingBottom: 28 }}>
         <div className="grid grid-cols-1 md:grid-cols-[1.8fr_1fr_1fr_1fr] gap-9 border-b border-background/10" style={{ paddingBottom: 40 }}>
           <div className="max-w-[38ch]">
@@ -40,9 +39,9 @@ export function Footer() {
 
           <div>
             <div className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-accent mb-4">Explore</div>
-            <div className="flex flex-col gap-2.5 text-[14.5px]">
+            <div className="flex flex-col md:gap-2.5 text-[14.5px]">
               {exploreLinks.map((l) => (
-                <Link key={l.href} href={l.href} className="text-background/70 hover:text-background transition-colors">
+                <Link key={l.href} href={l.href} className="py-3 md:py-0 text-background/70 hover:text-background transition-colors">
                   {l.label}
                 </Link>
               ))}
@@ -51,9 +50,9 @@ export function Footer() {
 
           <div>
             <div className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-accent mb-4">Pages</div>
-            <div className="flex flex-col gap-2.5 text-[14.5px]">
+            <div className="flex flex-col md:gap-2.5 text-[14.5px]">
               {pageLinks.map((l) => (
-                <Link key={l.href} href={l.href} className="text-background/70 hover:text-background transition-colors">
+                <Link key={l.href} href={l.href} className="py-3 md:py-0 text-background/70 hover:text-background transition-colors">
                   {l.label}
                 </Link>
               ))}
@@ -62,14 +61,14 @@ export function Footer() {
 
           <div>
             <div className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-accent mb-4">Connect</div>
-            <div className="flex flex-col gap-2.5 text-[14.5px]">
+            <div className="flex flex-col md:gap-2.5 text-[14.5px]">
               {connectLinks.map((l) => (
                 <a
                   key={l.label}
                   href={l.href}
                   target={l.href.startsWith("mailto") ? undefined : "_blank"}
                   rel="noopener noreferrer"
-                  className="text-background/70 hover:text-background transition-colors"
+                  className="py-3 md:py-0 text-background/70 hover:text-background transition-colors"
                 >
                   {l.label}
                 </a>

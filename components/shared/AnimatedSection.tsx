@@ -38,12 +38,12 @@ export function AnimatedSection({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y, x }}
-      animate={isInView ? { opacity: 1, y: 0, x: 0 } : {}}
+      initial={{ opacity: 0, y, x, filter: "blur(8px)" }}
+      animate={isInView ? { opacity: 1, y: 0, x: 0, filter: "blur(0px)" } : {}}
       transition={{
-        duration: 0.72,
+        duration: 0.85,
         delay,
-        ease: [0.22, 1, 0.36, 1],
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={cn(className)}
     >

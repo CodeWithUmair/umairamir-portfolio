@@ -8,6 +8,7 @@ import { projects, type Project } from "@/lib/data/projects";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { CtaBand } from "@/components/shared/CtaBand";
+import { Mascot } from "@/components/shared/Mascot";
 
 const GROUP_LABELS: Record<Project["group"], string> = {
   ai: "AI",
@@ -31,7 +32,10 @@ export default function ProjectsClient() {
 
   return (
     <div>
-      <div className="wrap" style={{ padding: "clamp(52px,6vw,100px) 0 clamp(32px,4vw,52px)" }}>
+      <div className="wrap relative" style={{ paddingTop: "clamp(52px,6vw,100px)", paddingBottom: "clamp(32px,4vw,52px)" }}>
+        <div className="mascot-pop absolute right-12 top-14 hidden w-[230px] lg:block">
+          <Mascot className="block h-auto w-full" />
+        </div>
         <AnimatedSection>
           <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
             <ArrowLeft size={14} />
@@ -55,27 +59,33 @@ export default function ProjectsClient() {
         <SegmentedControl options={options} value={filter} onChange={(v) => setFilter(v as Filter)} name="project-filter" />
       </AnimatedSection>
 
-      <section className="wrap" style={{ padding: "clamp(32px,4vw,52px) 0 clamp(72px,9vw,128px)" }}>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6.5">
+      <section className="wrap" style={{ paddingTop: "clamp(32px,4vw,52px)", paddingBottom: "clamp(72px,9vw,128px)" }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6.5">
           {shown.map((project, i) => (
             <AnimatedSection key={project.slug} delay={Math.min(i, 8) * 0.05}>
               <Link
                 href={`/project/${project.slug}`}
-                className="card group h-full gap-3.5 p-8"
+                className="card group h-full overflow-hidden p-0"
               >
-                <div className="flex justify-between items-start gap-3.5">
-                  <span className="tag tag-accent">{project.type}</span>
-                  <span className="text-[13px] text-foreground/52">{project.year}</span>
+                <div className="relative h-[150px] overflow-hidden border-b-2 border-foreground" style={{ background: project.accent }}>
+                  <svg width="150" height="135" viewBox="0 0 20 18" aria-hidden="true" className="absolute -bottom-6 -right-4"><polygon points="11,1 19,16 3,16" fill="var(--color-foreground)" /><polygon points="7,4 13,16 1,16" fill="var(--color-background)" /></svg>
+                  <div className="absolute left-5 top-4 max-w-[11em] font-heading text-[34px] font-extrabold leading-none tracking-[-0.03em] text-white">
+                    {project.title.length > 16 ? project.title.split(" ")[0] : project.title}
+                  </div>
+                  {project.metric && (
+                    <span className="absolute bottom-4 left-5 rounded-full border-2 border-foreground bg-background px-3 py-1 text-[12.5px] font-bold">
+                      {project.metric}
+                    </span>
+                  )}
                 </div>
-                <h3 className="text-[27px] mt-1">{project.title}</h3>
-                <div className="text-[13.5px] font-bold text-accent-2-700">{project.problem}</div>
-                <p className="text-[15px] leading-relaxed text-foreground/78 flex-1">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-1.75 pt-1">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <span key={tag} className="tag tag-neutral">{tag}</span>
-                  ))}
+                <div className="flex flex-1 flex-col gap-3 p-6">
+                  <div className="flex items-center gap-2.5">
+                    <span className="tag">{project.type}</span>
+                    <span className="text-[13px] text-foreground/55">{project.year}</span>
+                  </div>
+                  <h3 className="m-0 text-[26px] leading-[1.05]">{project.title}</h3>
+                  <p className="m-0 flex-1 text-[15.5px] leading-[1.5] text-foreground/78">{project.problem.replace(/^Problem:\s*/, "").replace(/^./, (c) => c.toUpperCase())}</p>
+                  <div className="text-sm font-bold">See the build →</div>
                 </div>
               </Link>
             </AnimatedSection>

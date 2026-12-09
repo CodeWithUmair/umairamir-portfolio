@@ -4,30 +4,19 @@ import { processSteps } from "@/lib/data/process";
 
 export function Process() {
   return (
-    <section id="process" className="section-pad">
-      <div className="wrap">
-        <AnimatedSection className="max-w-lg mb-12 text-center mx-auto">
-          <p className="section-label mb-4 justify-center flex">How I work</p>
-          <h2 className="text-[clamp(34px,3.7vw,54px)] leading-[1.04] tracking-[-0.028em]">
-            A tight loop, idea to production.
-          </h2>
-        </AnimatedSection>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {processSteps.map((step, i) => (
-            <AnimatedSection key={step.no} delay={i * 0.07} className="text-center px-1.5">
-              <div
-                className="mx-auto mb-5 grid place-items-center size-15 border-2 border-foreground bg-accent text-accent-foreground font-heading text-[22px] font-extrabold rounded-full shadow-brutal-sm"
-              >
-                {step.no}
-              </div>
-              <h3 className="text-xl font-bold">{step.title}</h3>
-              <p className="text-[14.5px] leading-relaxed mt-2 text-muted-foreground">
-                {step.description}
-              </p>
-            </AnimatedSection>
-          ))}
-        </div>
+    <section id="process" className="wrap" style={{ paddingBlock: "clamp(72px,9vw,110px)" }}>
+      <AnimatedSection>
+        <h2 className="mb-14 text-[clamp(36px,5vw,64px)] leading-none tracking-[-0.035em]">How a project runs.</h2>
+      </AnimatedSection>
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {processSteps.map((step, i) => (
+          <AnimatedSection key={step.no} delay={i * 0.07}>
+            <div className="border-t-2 border-foreground pt-5">
+              <h3 className="m-0 text-[28px] leading-[1.05]">{step.title}</h3>
+              <p className="mt-3 text-[16px] leading-[1.55] text-foreground/78">{step.description}</p>
+            </div>
+          </AnimatedSection>
+        ))}
       </div>
     </section>
   );

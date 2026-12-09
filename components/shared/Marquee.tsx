@@ -4,7 +4,7 @@
 interface MarqueeProps {
   items: string[];
   direction?: "left" | "right";
-  tone?: "accent" | "accent-2";
+  tone?: "accent" | "accent-2" | "ink";
   durationSec?: number;
 }
 
@@ -15,9 +15,11 @@ export function Marquee({
   durationSec = 42,
 }: MarqueeProps) {
   const doubled = [...items, ...items];
-  const dotColor = tone === "accent" ? "var(--color-accent)" : "var(--color-accent-2-600)";
+  const dotColor = tone === "accent" || tone === "ink" ? "var(--color-accent)" : "var(--color-accent-2-600)";
   const textColor =
-    tone === "accent"
+    tone === "ink"
+      ? "var(--color-background)"
+      : tone === "accent"
       ? "color-mix(in srgb, var(--color-foreground) 62%, transparent)"
       : "color-mix(in srgb, var(--color-accent-2) 62%, transparent)";
 

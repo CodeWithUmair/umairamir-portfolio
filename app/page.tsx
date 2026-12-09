@@ -1,15 +1,13 @@
 // app/page.tsx
 import { Hero } from "@/components/sections/Hero";
-import { Stats } from "@/components/sections/Stats";
+import { Statement } from "@/components/sections/Statement";
 import { Services } from "@/components/sections/Services";
-import { Chains } from "@/components/sections/Chains";
 import { Projects } from "@/components/sections/Projects";
 import { Process } from "@/components/sections/Process";
 import { Experience } from "@/components/sections/Experience";
-import { Skills } from "@/components/sections/Skills";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
-import { SITE_NAME, SITE_URL, SOCIAL_PROFILES, jsonLd } from "@/lib/seo";
+import { KNOWS_ABOUT, PERSON_SUMMARY, SITE_NAME, SITE_URL, SOCIAL_PROFILES, jsonLd } from "@/lib/seo";
 
 const structuredData = [
   {
@@ -19,7 +17,10 @@ const structuredData = [
     name: SITE_NAME,
     url: SITE_URL,
     jobTitle: "Full-Stack AI & Web3 Developer",
-    address: { "@type": "PostalAddress", addressCountry: "PK" },
+    description: PERSON_SUMMARY,
+    knowsAbout: KNOWS_ABOUT,
+    worksFor: { "@type": "Organization", name: "Decrypted Labs" },
+    address: { "@type": "PostalAddress", addressLocality: "Karachi", addressCountry: "PK" },
     sameAs: SOCIAL_PROFILES,
   },
   {
@@ -40,13 +41,11 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLd({ "@graph": structuredData }) }}
       />
       <Hero />
-      <Stats />
-      <Services />
-      <Chains />
+      <Statement />
       <Projects />
+      <Services />
       <Process />
       <Experience />
-      <Skills />
       <Testimonials />
       <Contact />
     </>

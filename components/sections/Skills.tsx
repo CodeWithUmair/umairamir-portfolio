@@ -20,7 +20,7 @@ export function Skills() {
         <Marquee items={marqueeBottom} direction="right" tone="accent-2" durationSec={48} />
       </div>
 
-      <div className="wrap border-t border-border" style={{ padding: "clamp(64px,8vw,112px) var(--space-4)" }}>
+      <div className="wrap border-t border-border" style={{ paddingBlock: "clamp(64px,8vw,112px)" }}>
         <AnimatedSection className="max-w-xl mb-12">
           <p className="section-label mb-4">Stack</p>
           <h2 className="text-[clamp(34px,3.7vw,54px)] leading-[1.04] tracking-[-0.028em]">

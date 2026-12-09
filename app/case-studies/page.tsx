@@ -6,6 +6,7 @@ import { caseStudies } from "@/lib/data/caseStudies";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { ImageSlot } from "@/components/shared/ImageSlot";
 import { CtaBand } from "@/components/shared/CtaBand";
+import { Mascot } from "@/components/shared/Mascot";
 
 export const metadata: Metadata = {
   title: "Case Studies",
@@ -16,7 +17,10 @@ export const metadata: Metadata = {
 export default function CaseStudiesPage() {
   return (
     <div>
-      <div className="wrap" style={{ padding: "clamp(52px,6vw,100px) 0 clamp(28px,3vw,44px)" }}>
+      <div className="wrap relative" style={{ paddingTop: "clamp(52px,6vw,100px)", paddingBottom: "clamp(28px,3vw,44px)" }}>
+        <div className="mascot-pop absolute right-12 top-14 hidden w-[230px] lg:block">
+          <Mascot className="block h-auto w-full" />
+        </div>
         <AnimatedSection>
           <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
             <ArrowLeft size={14} />
@@ -50,8 +54,8 @@ export default function CaseStudiesPage() {
           id={cs.slug}
           className={`border-t-2 border-foreground ${i % 2 === 1 ? "bg-surface" : ""}`}
         >
-          <div className="wrap" style={{ padding: "clamp(64px,8vw,120px) 0" }}>
-            <AnimatedSection className="grid lg:grid-cols-2 gap-9 lg:gap-14 items-center mb-11 lg:mb-16">
+          <div className="wrap" style={{ paddingBlock: "clamp(64px,8vw,120px)" }}>
+            <AnimatedSection className="grid grid-cols-1 lg:grid-cols-2 gap-9 lg:gap-14 items-center mb-11 lg:mb-16">
               <div>
                 <div className="flex items-center gap-3.5 mb-5">
                   <span className="font-heading text-2xl text-accent">{cs.number}</span>
@@ -73,7 +77,7 @@ export default function CaseStudiesPage() {
               </div>
             </AnimatedSection>
 
-            <AnimatedSection delay={0.06} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5.5 mb-11 lg:mb-16">
+            <AnimatedSection delay={0.06} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5.5 mb-11 lg:mb-16">
               {cs.metrics.map((m) => (
                 <div key={m.label} className="bg-card border-2 border-foreground p-7" style={{ borderRadius: 20 }}>
                   <div className="font-heading text-[clamp(30px,3.2vw,44px)] leading-none text-accent">
@@ -84,7 +88,7 @@ export default function CaseStudiesPage() {
               ))}
             </AnimatedSection>
 
-            <AnimatedSection delay={0.12} className="grid sm:grid-cols-3 gap-8 lg:gap-14">
+            <AnimatedSection delay={0.12} className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-14">
               <div>
                 <div className="text-[13px] tracking-wide uppercase font-bold text-accent-700 mb-4">
                   The problem
@@ -105,11 +109,9 @@ export default function CaseStudiesPage() {
               </div>
             </AnimatedSection>
 
-            <AnimatedSection delay={0.18} className="mt-9 lg:mt-14 border-t border-border pt-7">
-              <div className="text-[13px] tracking-wide uppercase font-bold text-accent-2-700 mb-4">
-                The hard part
-              </div>
-              <p className="text-[17.5px] leading-relaxed m-0 max-w-[92ch] text-foreground/82">
+            <AnimatedSection delay={0.18} className="mt-9 lg:mt-14 rounded-[22px] bg-foreground px-8 py-7 text-background">
+              <div className="mb-2.5 font-heading text-2xl font-bold text-accent">The hard part</div>
+              <p className="m-0 max-w-[92ch] text-[17.5px] leading-relaxed">
                 {cs.hardPart}
               </p>
             </AnimatedSection>

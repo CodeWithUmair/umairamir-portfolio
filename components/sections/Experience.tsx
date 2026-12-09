@@ -43,13 +43,10 @@ const experiences = [
 
 export function Experience() {
   return (
-    <section id="experience" className="section-pad">
+    <section id="experience" className="bg-surface border-y-2 border-foreground" style={{ paddingBlock: "clamp(72px,9vw,110px)" }}>
       <div className="wrap">
-        <AnimatedSection className="max-w-xl mb-13">
-          <p className="section-label mb-4">Experience</p>
-          <h2 className="text-[clamp(34px,3.7vw,54px)] leading-[1.04] tracking-[-0.028em]">
-            Four years, shipping the hard parts.
-          </h2>
+        <AnimatedSection className="mb-12">
+          <h2 className="m-0 text-[clamp(36px,5vw,64px)] leading-none tracking-[-0.035em]">Where I&apos;ve worked.</h2>
         </AnimatedSection>
 
         <div className="flex flex-col">
@@ -57,12 +54,12 @@ export function Experience() {
             <AnimatedSection key={exp.org} delay={i * 0.07}>
               <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-6 md:gap-14 border-t-2 border-foreground" style={{ padding: "38px 0" }}>
                 <div>
-                  <div className="text-[14.5px] font-bold text-accent-700">{exp.period}</div>
+                  <div className="font-heading text-[24px] font-extrabold">{exp.period}</div>
                   <div className="text-[13px] text-foreground/55 mt-1.5">{exp.type}</div>
                 </div>
                 <div>
-                  <h3 className="text-[28px]">{exp.role}</h3>
-                  <div className="text-[15.5px] font-bold text-accent-2-700 mt-1.5">{exp.org}</div>
+                  <h3 className="m-0 text-[30px] leading-[1.05]">{exp.role}</h3>
+                  <div className="text-[16px] font-semibold mt-1.5">{exp.org}</div>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 mt-4.5 list-none p-0">
                     {exp.points.map((pt) => (
                       <li key={pt} className="relative pl-5.5 text-[15.5px] leading-snug text-foreground/80">

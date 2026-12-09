@@ -59,29 +59,49 @@ export function Contact() {
     }
   };
 
-  return (
-    <section id="contact" className="section-pad bg-surface border-t-2 border-foreground">
-      <div className="wrap">
-        <AnimatedSection className="max-w-2xl mb-13">
-          <p className="section-label mb-4">Contact</p>
-          <h2 className="text-[clamp(38px,4.2vw,60px)] leading-[1.02] tracking-[-0.03em]">
-            Tell me the problem. I will tell you how I would build it.
-          </h2>
-          <p className="mt-5 text-lg text-foreground/78 leading-relaxed">
-            Hiring for a role or scoping a build, either way you get a
-            straight answer within 24 hours. No sales call needed first.
-          </p>
-        </AnimatedSection>
+  const wa = socials[0];
+  const others = socials.slice(2);
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_.8fr] gap-8 lg:gap-16 items-start">
-          {/* ── Form ── */}
-          <AnimatedSection delay={0.08}>
+  return (
+    <section id="contact" className="bg-foreground text-background">
+      <div className="wrap" style={{ paddingBlock: "clamp(72px,9vw,120px)" }}>
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
+          <AnimatedSection>
+            <h2 className="m-0 text-[clamp(44px,8vw,96px)] leading-[0.96] tracking-[-0.04em] text-background">Got something stuck?</h2>
+            <p className="mt-7 max-w-[44ch] text-[20px] leading-[1.5] text-background/80">
+              Send me a message, or a voice note on WhatsApp. I&apos;ll tell you straight whether I can help, usually within a day.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3.5">
+              <a href={socials[1].href} className="btn btn-primary text-[16px]" style={{ padding: "15px 28px", borderColor: "var(--color-accent)", boxShadow: "none" }}>
+                Email me
+              </a>
+              <a
+                href={wa.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn text-[16px] text-background"
+                style={{ padding: "15px 28px", borderColor: "color-mix(in srgb, var(--color-background) 55%, transparent)" }}
+              >
+                WhatsApp
+              </a>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[13px] font-semibold uppercase tracking-[0.08em]">
+              {others.map((o) => (
+                <a key={o.label} href={o.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-2 text-background hover:text-accent">
+                  {o.label}
+                  <ArrowUpRight size={14} />
+                </a>
+              ))}
+            </div>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.1}>
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col gap-5 border-2 border-foreground bg-card p-9 shadow-brutal"
-              style={{ borderRadius: "var(--radius-lg)" }}
+              className="flex flex-col gap-5 border-2 border-background bg-background p-8 text-foreground"
+              style={{ borderRadius: "var(--radius-lg)", boxShadow: "6px 6px 0 0 var(--color-accent)" }}
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="field">
                   <label>Name</label>
                   <input className="input" type="text" placeholder="Your name" value={form.name} onChange={set("name")} required />
@@ -91,17 +111,10 @@ export function Contact() {
                   <input className="input" type="email" placeholder="you@company.com" value={form.email} onChange={set("email")} required />
                 </div>
               </div>
-
               <div className="field">
                 <label>What do you need?</label>
-                <SegmentedControl
-                  name="need"
-                  options={needOptions}
-                  value={form.subject}
-                  onChange={(v) => setForm((f) => ({ ...f, subject: v }))}
-                />
+                <SegmentedControl name="need" options={needOptions} value={form.subject} onChange={(v) => setForm((f) => ({ ...f, subject: v }))} />
               </div>
-
               <div className="field">
                 <label>The problem</label>
                 <textarea
@@ -113,52 +126,11 @@ export function Contact() {
                   required
                 />
               </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="btn btn-primary btn-block text-[16.5px]"
-                style={{ padding: "15px 30px" }}
-              >
+              <button type="submit" disabled={loading} className="btn btn-primary btn-block text-[16.5px]" style={{ padding: "15px 30px" }}>
                 {loading ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
                 {loading ? "Sending…" : "Send it over"}
               </button>
             </form>
-          </AnimatedSection>
-
-          {/* ── Social links + availability ── */}
-          <AnimatedSection delay={0.14} className="flex flex-col gap-3.5">
-            {socials.map((s) => {
-              const highlight = "highlight" in s && s.highlight;
-              const Icon = s.icon;
-              return (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target={s.href.startsWith("mailto") ? undefined : "_blank"}
-                  rel="noopener noreferrer"
-                  className={`group flex items-center justify-between gap-4 border-2 border-foreground p-5 transition-all duration-150 hover:translate-x-0.75 hover:translate-y-0.75 ${highlight ? "bg-accent text-accent-foreground shadow-brutal hover:shadow-brutal-sm" : "bg-card text-foreground shadow-brutal-sm hover:shadow-none"
-                    }`}
-                  style={{ borderRadius: "var(--radius-md)" }}
-                >
-                  <span className="min-w-0 flex items-center gap-3">
-                    <Icon size={18} className={highlight ? "shrink-0" : "shrink-0 text-accent"} />
-                    <span className="min-w-0">
-                      <span className={`block text-xs uppercase tracking-wide font-mono ${highlight ? "opacity-80" : "text-foreground/55"}`}>
-                        {s.label}
-                      </span>
-                      <span className="block font-heading text-[17px] font-bold mt-1 truncate">{s.value}</span>
-                    </span>
-                  </span>
-                  <ArrowUpRight size={19} className={highlight ? "shrink-0" : "shrink-0 text-accent"} />
-                </a>
-              );
-            })}
-
-            <div className="flex items-center gap-2.5 px-6 py-4 text-[14.5px] text-foreground/62">
-              <span className="w-2.25 h-2.25 rounded-full bg-accent animate-pulse" />
-              Replying within 24 hours
-            </div>
           </AnimatedSection>
         </div>
       </div>

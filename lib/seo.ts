@@ -10,6 +10,23 @@ export const SOCIAL_PROFILES = [
   "https://x.com/Umair__Amir",
 ];
 
+// One factual statement, reused by the Person schema and llms.txt so every machine-readable surface agrees.
+export const PERSON_SUMMARY =
+  "Umair Amir is a full-stack and AI engineer based in Karachi, Pakistan, with 4+ years of experience. He builds AI agents, RAG pipelines, RWA tokenization platforms on Ethereum, BNB Chain and Algorand, and medical CRMs for clients in the UK, UAE, US and Europe. Currently Full Stack and AI Engineer at Decrypted Labs.";
+
+export const KNOWS_ABOUT = [
+  "AI agents",
+  "Retrieval-augmented generation (RAG)",
+  "Large language models",
+  "Real-world asset (RWA) tokenization",
+  "Smart contracts",
+  "Solidity",
+  "Next.js",
+  "Node.js",
+  "NestJS",
+  "PostgreSQL",
+];
+
 /** Serialise a JSON-LD object for a <script type="application/ld+json"> tag. */
 export function jsonLd(data: Record<string, unknown>) {
   // Escape "<" so content can never close the script tag early.

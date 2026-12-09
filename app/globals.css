@@ -7,13 +7,13 @@
 ───────────────────────────────────────────────────────────── */
 :root {
   --color-background: #fffbf5;
-  --color-surface: #fff5ec;
+  --color-surface: #f6ecdf;
   --color-card: #ffffff;
   --color-card-hover: #fbe9da;
 
   --color-foreground: #231914;
   --color-muted: #f6ece1;
-  --color-muted-foreground: #7a6a5d;
+  --color-muted-foreground: #6b5d54;
 
   --color-accent: #f25c18;
   --color-accent-foreground: #2a1407;
@@ -422,11 +422,11 @@
   .tag {
     display: inline-flex;
     align-items: center;
-    border-radius: 6px;
-    border: 1px solid var(--color-border);
-    padding: 3px 9px;
+    border-radius: var(--radius-full);
+    border: 1.5px solid var(--color-foreground);
+    padding: 3px 11px;
     font-size: 0.694rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.02em;
     color: var(--color-muted-foreground);
     white-space: nowrap;
@@ -517,29 +517,30 @@
     outline-offset: 2px;
   }
 
+  /* Segmented control: a wrapping row of separate pills (a joined bar looks broken once it wraps). */
   .seg {
     display: flex;
     flex-wrap: wrap;
+    gap: 8px;
     width: 100%;
-    overflow: hidden;
-    border: 2px solid var(--color-foreground);
-    border-radius: var(--radius-full);
   }
   .seg-opt {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 14px;
-    font-size: 13px;
-    font-weight: 500;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-  }
-  .seg-opt + .seg-opt {
-    border-left: 2px solid var(--color-foreground);
+    border: 2px solid var(--color-foreground);
+    border-radius: var(--radius-full);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    transition: background-color 0.15s ease;
   }
   .seg-opt:has(input:checked) {
-    background: var(--color-accent);
-    color: var(--color-accent-foreground);
+    background: var(--color-foreground);
+    color: var(--color-background);
   }
   .seg-opt:not(:has(input:checked)):hover {
     background: var(--color-surface);
@@ -665,7 +666,33 @@ main {
   }
 }
 
+/* Blur-resolve entrance for above-the-fold text. Pure CSS so it starts at first paint, not after hydration. */
+@keyframes blur-in {
+  from { opacity: 0; filter: blur(10px); transform: translateY(0.4em); }
+}
+.blur-in {
+  display: inline-block;
+  animation: blur-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+}
+
 /* ── Decorative keyframes ── */
+/* Mascot: pupils follow --px/--py set by Mascot.tsx; blink every ~5.5s */
+.eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.5s infinite;
+}
+.pupil { transform: translate(var(--px, 0), var(--py, 0)); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.pupil2 { transform: translate(var(--px2, 0), var(--py2, 0)); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.08); }
+}
+@keyframes mascot-pop {
+  from { opacity: 0; transform: translateY(14%) scale(0.94); }
+}
+.mascot-pop { animation: mascot-pop 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+
 @keyframes floaty {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }

@@ -2,6 +2,7 @@
 "use client";
 
 import Lenis from "lenis";
+import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
 import { ScrollProgress } from "./ScrollProgress";
 import { ScrollToTop } from "./ScrollToTop";
@@ -28,10 +29,10 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <ScrollProgress />
       {children}
       <ScrollToTop />
-    </>
+    </MotionConfig>
   );
 }
