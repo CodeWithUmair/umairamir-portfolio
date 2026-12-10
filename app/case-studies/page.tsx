@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { caseStudies } from "@/lib/data/caseStudies";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
-import { ImageSlot } from "@/components/shared/ImageSlot";
+import { ProjectVisual } from "@/components/shared/ProjectVisual";
+import { projectSlugForCaseStudy } from "@/lib/data/projects";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { Mascot } from "@/components/shared/Mascot";
 
@@ -22,7 +23,7 @@ export default function CaseStudiesPage() {
           <Mascot className="block h-auto w-full" />
         </div>
         <AnimatedSection>
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
+          <Link href="/" className="-my-2.5 inline-flex items-center gap-2 py-2.5 text-sm font-bold text-foreground">
             <ArrowLeft size={14} />
             Back home
           </Link>
@@ -39,9 +40,9 @@ export default function CaseStudiesPage() {
           </p>
         </AnimatedSection>
 
-        <AnimatedSection delay={0.14} className="flex flex-wrap gap-2.5 mt-7">
+        <AnimatedSection delay={0.14} className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 mt-7">
           {caseStudies.map((cs) => (
-            <a key={cs.slug} href={`#${cs.slug}`} className="btn btn-secondary text-[14.5px] px-5 py-2.75">
+            <a key={cs.slug} href={`#${cs.slug}`} className="btn btn-secondary text-center text-[14.5px] px-5 py-2.75">
               {cs.title}
             </a>
           ))}
@@ -72,15 +73,17 @@ export default function CaseStudiesPage() {
                   ))}
                 </div>
               </div>
-              <div className="relative overflow-hidden border-2 border-foreground shadow-brutal" style={{ borderRadius: 22, aspectRatio: "16/11" }}>
-                <ImageSlot alt={cs.title} placeholder={`Drop a ${cs.client} screenshot`} src={cs.image} />
-              </div>
+              <ProjectVisual
+                slug={projectSlugForCaseStudy(cs.slug)}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className="rounded-[22px] border-2 border-foreground shadow-brutal"
+              />
             </AnimatedSection>
 
-            <AnimatedSection delay={0.06} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5.5 mb-11 lg:mb-16">
+            <AnimatedSection delay={0.06} className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5.5 mb-11 lg:mb-16">
               {cs.metrics.map((m) => (
-                <div key={m.label} className="bg-card border-2 border-foreground p-7" style={{ borderRadius: 20 }}>
-                  <div className="font-heading text-[clamp(30px,3.2vw,44px)] leading-none text-accent">
+                <div key={m.label} className="bg-card border-2 border-foreground p-3 sm:p-7" style={{ borderRadius: 20 }}>
+                  <div className="font-heading text-[clamp(17px,5.4vw,20px)] sm:text-[clamp(30px,3.2vw,44px)] leading-none text-accent">
                     {m.value}
                   </div>
                   <div className="text-sm leading-snug mt-3 text-foreground/64">{m.label}</div>
@@ -88,7 +91,7 @@ export default function CaseStudiesPage() {
               ))}
             </AnimatedSection>
 
-            <AnimatedSection delay={0.12} className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-14">
+            <AnimatedSection delay={0.12} className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-14">
               <div>
                 <div className="text-[13px] tracking-wide uppercase font-bold text-accent-700 mb-4">
                   The problem

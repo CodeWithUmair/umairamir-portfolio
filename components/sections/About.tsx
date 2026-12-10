@@ -1,5 +1,7 @@
 // components/sections/About.tsx
+import { Briefcase, Globe, MapPin } from "lucide-react";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
+import { IconTile } from "@/components/shared/IconTile";
 
 const highlights = [
   "Full-Stack MERN Developer",
@@ -10,9 +12,9 @@ const highlights = [
 
 export function About() {
   return (
-    <section id="about" className="section-pad border-t-2 border-foreground">
+    <section id="about" className="pt-8 pb-14 md:pt-16 md:pb-28">
       <div className="wrap">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-20 items-start">
           {/* Left: label + tags */}
           <div className="lg:col-span-4 min-w-0">
             <AnimatedSection>
@@ -79,15 +81,18 @@ export function About() {
             <AnimatedSection delay={0.42}>
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t-2 border-foreground">
                 {[
-                  { label: "Location", value: "Karachi, Pakistan" },
-                  { label: "Current role", value: "Full-Stack Dev @ Decrypted Labs" },
-                  { label: "Open to", value: "Remote roles & freelance" },
+                  { icon: MapPin, label: "Location", value: "Karachi, Pakistan" },
+                  { icon: Briefcase, label: "Current role", value: "Full-Stack Dev @ Decrypted Labs" },
+                  { icon: Globe, label: "Open to", value: "Remote roles & freelance" },
                 ].map((fact) => (
-                  <div key={fact.label} className="bg-surface border-2 border-foreground p-5" style={{ borderRadius: "var(--radius-md)" }}>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1.5">
-                      {fact.label}
-                    </p>
-                    <p className="text-sm text-foreground">{fact.value}</p>
+                  <div key={fact.label} className="flex items-center gap-4 bg-surface border-2 border-foreground p-4 sm:block sm:p-5" style={{ borderRadius: "var(--radius-md)" }}>
+                    <IconTile icon={fact.icon} className="sm:mb-3" />
+                    <div className="min-w-0">
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1.5">
+                        {fact.label}
+                      </p>
+                      <p className="text-sm text-foreground">{fact.value}</p>
+                    </div>
                   </div>
                 ))}
               </div>

@@ -721,3 +721,11 @@ main {
 .animate-spin {
   animation: spin 0.75s linear infinite;
 }
+
+/* Project illustrations (components/shared/ProjectArt.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  .art-march { animation: art-march 1.4s linear infinite; }
+  .art-bob { animation: art-bob 3.6s ease-in-out infinite; }
+}
+@keyframes art-march { to { stroke-dashoffset: -24; } }
+@keyframes art-bob { 50% { transform: translateY(-5px); } }

@@ -7,6 +7,8 @@ export type Service = {
   description: string;
   points: string[];
   tags: string;
+  /** ProjectArt key for the drawing beside the service. */
+  art: string;
 };
 
 export const services: Service[] = [
@@ -15,6 +17,7 @@ export const services: Service[] = [
     badge: "Deep specialism",
     variant: "accent",
     title: "AI Agents and RAG Systems",
+    art: "dl-chat-rag",
     description:
       "I build AI that does the work, not AI that demos well. Agents that take actions, pipelines that answer from your own data with citations you can trust.",
     points: [
@@ -30,6 +33,7 @@ export const services: Service[] = [
     badge: "Deep specialism",
     variant: "accent-2",
     title: "RWA Tokenization and Web3",
+    art: "rwa-bnb-chain",
     description:
       "Three real world asset platforms shipped across three chains. Contracts, compliance and money flow handled together, because on chain mistakes are expensive.",
     points: [
@@ -45,6 +49,7 @@ export const services: Service[] = [
     badge: "Product layer",
     variant: "neutral",
     title: "Medical CRMs and Business Systems",
+    art: "service-crm",
     description:
       "Complex internal systems with real users, real records and real compliance pressure, with AI automation wired in where it saves the most time.",
     points: [
@@ -60,6 +65,7 @@ export const services: Service[] = [
     badge: "Product layer",
     variant: "neutral",
     title: "Full Stack Product Engineering",
+    art: "towintel",
     description:
       "The layer that turns a model or a contract into something people can actually use. Fast frontends, solid APIs, deployment that does not wake you up at night.",
     points: [

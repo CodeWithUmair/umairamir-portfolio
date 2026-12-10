@@ -11,7 +11,7 @@ export function WhatsAppBubble() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="group fixed bottom-6 right-6 z-40 grid size-14 place-items-center rounded-full border-2 border-foreground shadow-brutal transition-all duration-150 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-brutal-sm"
+      className="group fixed bottom-4 right-4 z-40 grid size-12 sm:bottom-6 sm:right-6 sm:size-14 place-items-center rounded-full border-2 border-foreground shadow-brutal transition-all duration-150 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-brutal-sm"
       style={{ background: "#25D366" }}
     >
       <span className="absolute inset-0 rounded-full animate-ping" style={{ background: "#25D366", opacity: 0.55, animationDuration: "2.4s" }} aria-hidden="true" />

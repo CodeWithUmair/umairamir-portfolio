@@ -23,13 +23,13 @@ const posts = [
 
 export default function BlogPage() {
   return (
-    <div className="pt-28 pb-20">
+    <div className="pt-[clamp(52px,6vw,100px)] pb-20">
       <div className="wrap">
         {/* Back */}
-        <AnimatedSection className="mb-12">
+        <AnimatedSection className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="-my-2.5 inline-flex items-center gap-2 py-2.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft size={14} />
             Back home

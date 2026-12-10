@@ -6,28 +6,39 @@ _Rewrite this file at the end of each session. History goes in `CHANGELOG.md`._
 
 ## Current state
 
-- The cream-first redesign, SEO work and engagement features (stuck picker, tilting work tiles, reactive mascot) are pushed and live. Last code commit: `69ecc2f`, followed by a one-line fix that links the logo favicon.
-- Last checks: `npx tsc --noEmit` clean; `yarn lint` has one warning (unused `Script` import in `app/layout.tsx`); no horizontal overflow on `/`, `/projects`, `/about` at 320/390/768/1280.
+- The cream-first redesign, SEO work and engagement features (stuck picker, tilting work tiles, reactive mascot) are pushed and live, as are the project visuals, section icons, experience timeline, testimonial avatars and phone spacing from 2026-12-10.
+- All 18 projects have a picture on the home work tiles, `/projects`, `/project/[slug]` and `/case-studies`; the four home services have one too.
+  - Captures of public sites (6): BitStake (penthian.com), IAMDivinity, Eye Coin, Decrypted Labs, StablePal, Degen Forest. Files in `public/projects/<slug>.webp`.
+  - Illustrations (12): `components/shared/ProjectArt.tsx`.
+  - Captures with parts hidden: Degen Forest (user, revenue, download and price panels). IAMDivinity shows its packages section, Eye Coin its token purchase page.
+- Last checks: `npx tsc --noEmit` clean; `yarn lint` has one warning (unused `Script` import in `app/layout.tsx`); `yarn build` passes.
 - Design mockups: Claude Design artifact "Umair Amir Portfolio: Hero Directions" (homepage + 4 inner pages). The mocks have orange headers; the real site is cream first and the site wins.
 
 ## Next
 
-The owner has one big task for the next session, not yet described. Ask what it is.
+Owner checks the live site and answers the questions below.
 
 ## Known bugs
 
-- `app/projects/ProjectsClient.tsx`: tile titles longer than 16 characters are cut to the first word, so two tiles read "RWA" and others read "Practice" or "Crypto".
-- `/about` has no page header and a large top gap.
-- The WhatsApp bubble overlaps the marquee and some buttons.
+- `/about` has no page header.
+- The WhatsApp bubble overlaps the marquee, some buttons and, on phones, some project pictures.
 - At short desktop sizes (1440×720) the hero is taller than the screen.
 
 ## Waiting on the owner
 
+- Check the picture choices: penthian.com stands for BitStake and for the three-chain RWA case study.
+- Pictures that could replace illustrations:
+  - TOWINTEL: the job board needs a login. Needs screenshots made with demo data (no customer details).
+  - LightNX Defence: is lightnxdefense.com your build? The page says U.S.-based, the portfolio copy says UK-based.
+  - RWA on Algorand, RWA on BNB Chain, DevPost AI, Alpha Network, NightKids, Medical CRM: no public URL confirmed.
+  - Chat Note AI (chatnote3.vercel.app answers with a server error), Crypto on Discounts (cryptoondiscount.com no longer resolves).
+- Whether to add "Live project" links (`url` in `projects.ts`) for the captured sites.
 - Final headline. `HEADLINE` in `components/sections/Hero.tsx` is a placeholder.
-- Confirm testimonial content.
+- Confirm testimonial content. For photos, send each client's own picture, with their permission.
+- Confirm the experience entries, especially the freelance start year.
+- Review the wording of the RWA "three live platforms", BitStake role and Degen Forest descriptions.
+- May the live Algorand app be shown, and should RagPilot or the AI SDR agent be added as projects?
 - Facts for an FAQ section: rates, availability, timezone.
-- Screenshots for `/case-studies` (placeholders still show).
-- Paths to the other project repos and the "resume builder" repo, needed for the content overhaul below.
 
 ## Not started
 
@@ -38,6 +49,7 @@ The owner has one big task for the next session, not yet described. Ask what it 
 ## Cleanup
 
 - `components/sections/Chains.tsx` and `components/shared/CountUp.tsx` are unused.
+- `bgFromLight` / `bgToLight` in `projects.ts` are unused.
 - "All 18 projects →" is hardcoded in `components/sections/Projects.tsx`.
 
 ## Never verified

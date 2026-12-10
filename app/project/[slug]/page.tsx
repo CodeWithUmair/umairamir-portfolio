@@ -9,6 +9,7 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { LogoMark } from "@/components/shared/Logo";
 import { Mascot } from "@/components/shared/Mascot";
+import { ProjectVisual } from "@/components/shared/ProjectVisual";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -49,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
     <div>
       <div className="wrap relative" style={{ paddingTop: "clamp(40px,5vw,80px)" }}>
         <AnimatedSection>
-          <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
+          <Link href="/projects" className="-my-2.5 inline-flex items-center gap-2 py-2.5 text-sm font-bold text-foreground">
             <ArrowLeft size={14} />
             All projects
           </Link>
@@ -72,15 +73,19 @@ export default async function ProjectPage({ params }: Props) {
         </div>
 
         <AnimatedSection delay={0.14} className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_340px]">
-          <div
-            className="relative overflow-hidden border-2 border-foreground shadow-brutal"
-            style={{ borderRadius: 22, aspectRatio: "16/10", backgroundImage: `linear-gradient(135deg, ${base.bgFrom}, ${base.bgTo})` }}
-          >
-            <LogoMark size={220} className="absolute -bottom-8 -right-6 opacity-95" />
-            <div className="absolute left-7 top-6 max-w-[12em] font-heading text-[clamp(32px,4vw,52px)] font-extrabold leading-none tracking-[-0.03em] text-white">{base.metric ?? base.type}</div>
-            {base.metricLabel && <div className="absolute bottom-6 left-7 max-w-[24ch] text-sm text-white/85">{base.metricLabel}</div>}
-          </div>
+          <ProjectVisual
+            slug={slug}
+            priority
+            sizes="(min-width: 1024px) 860px, 100vw"
+            className="rounded-[22px] border-2 border-foreground shadow-brutal"
+          />
           <div className="flex flex-col gap-5 rounded-3xl bg-foreground p-7 text-background">
+            {base.metric && (
+              <div className="border-b border-background/25 pb-5">
+                <div className="font-heading text-[40px] font-extrabold leading-none tracking-[-0.03em] text-accent">{base.metric}</div>
+                {base.metricLabel && <div className="mt-2 text-sm leading-snug text-background/80">{base.metricLabel}</div>}
+              </div>
+            )}
             {facts.map((f) => (
               <div key={f.label}>
                 <div className="text-[12.5px] text-background/65">{f.label}</div>
@@ -115,7 +120,7 @@ export default async function ProjectPage({ params }: Props) {
                   <div className="card h-full p-7">
                     <LogoMark size={32} />
                     <h3 className="mt-4 text-[24px] leading-[1.05]">{f.title}</h3>
-                    <p className="m-0 text-[15.5px] leading-[1.55] text-foreground/78">{f.description}</p>
+                    <p className="m-0 text-[15.5px] leading-[1.55] text-foreground/78 [overflow-wrap:anywhere]">{f.description}</p>
                   </div>
                 </AnimatedSection>
               ))}
@@ -123,12 +128,12 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           <section className="wrap" style={{ paddingTop: "clamp(64px,8vw,100px)" }}>
-            <AnimatedSection className="rounded-[28px] bg-foreground p-8 text-background md:p-14">
+            <AnimatedSection className="rounded-[28px] bg-foreground p-6 text-background md:p-14">
               <h2 className="mb-8 text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.035em] text-background">Problems I had to solve.</h2>
               {detail.challenges.map((c, i) => (
-                <div key={i} className="flex items-start gap-5 border-t border-background/25 py-5">
+                <div key={i} className="flex items-start gap-3 border-t border-background/25 py-5 md:gap-5">
                   <LogoMark size={22} className="mt-1" />
-                  <p className="m-0 text-[17px] leading-relaxed">{c}</p>
+                  <p className="m-0 min-w-0 text-[17px] leading-relaxed [overflow-wrap:anywhere]">{c}</p>
                 </div>
               ))}
             </AnimatedSection>

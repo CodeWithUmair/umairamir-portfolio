@@ -4,6 +4,19 @@ Newest first. One entry per session that changes the repo; `git log` has the lin
 
 ## 2026-12-10
 
+Project visuals, section icons, experience timeline and phone spacing
+
+- Every project now has a picture: captures of six public sites (`public/projects/`), original SVG illustrations for the other twelve (`ProjectArt.tsx`), all rendered by `ProjectVisual.tsx`.
+- Used on the home work tiles, `/projects`, `/project/[slug]` and `/case-studies`; the home services rows carry an illustration each. Removed the screenshot placeholders and `ImageSlot.tsx`.
+- Fixed project card titles being cut to one word, and horizontal overflow on the IAMDivinity detail page on phones.
+- Tighter phone layout on `/case-studies` (two-column figures, stacked jump chips), the detail-page problems list and the blog pages; back links are now over 40px tall.
+- Icons (`IconTile.tsx`) on the process steps, experience, skills and About quick facts.
+- Experience is now a timeline with a line that follows the scroll. Current roles first; Decrypted Labs dates and title corrected; added Ecommerce Inside.
+- Testimonials show an initials avatar, or a photo when `photo` is set.
+- Tighter phone spacing across sections, two-column footer, smaller WhatsApp button on phones, removed the large top gap on `/about`.
+
+Earlier
+
 - Linked the logo favicon (`/favicon.svg`) in the layout metadata; browser tabs had no icon.
 - Split project notes into `CLAUDE.md` (stable rules), `docs/HANDOFF.md`, this file and `docs/SKILLS.md`.
 - Rewrote the out-of-date `README.md`; added `.claude/` to `.gitignore`.

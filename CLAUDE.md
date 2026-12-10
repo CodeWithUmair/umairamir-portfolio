@@ -47,6 +47,8 @@ lib/seo.ts         SITE_URL, social URLs, PERSON_SUMMARY, jsonLd()
 
 **Content model**: project, case-study and testimonial copy is data, not JSX. Edit `lib/data/*.ts`, not the section components. One coupling to remember: the `STUCK` array in `Hero.tsx` maps chip labels to case-study slugs.
 
+**Project pictures**: always render `components/shared/ProjectVisual.tsx`. A project with `shot` in `projects.ts` shows `public/projects/<slug>.webp` in a browser frame; otherwise it shows its illustration from `ProjectArt.tsx`. A new project needs one of the two. Capture only public pages confirmed to be that project, with no personal data; illustrations carry no invented data and don't imitate screenshots.
+
 ## Design system
 
 - **Cream first**: cream page `#fffbf5`, ink text `#231914`, orange `#f25c18` only for mascot, buttons and accents. Ink blocks for footer, CTA/contact and marquee strip. `--color-surface #f6ecdf`, `--color-muted-foreground #6b5d54`. Tokens live in `app/globals.css` `:root`.

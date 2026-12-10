@@ -9,6 +9,7 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { Mascot } from "@/components/shared/Mascot";
+import { ProjectVisual } from "@/components/shared/ProjectVisual";
 
 const GROUP_LABELS: Record<Project["group"], string> = {
   ai: "AI",
@@ -37,7 +38,7 @@ export default function ProjectsClient() {
           <Mascot className="block h-auto w-full" />
         </div>
         <AnimatedSection>
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold text-foreground">
+          <Link href="/" className="-my-2.5 inline-flex items-center gap-2 py-2.5 text-sm font-bold text-foreground">
             <ArrowLeft size={14} />
             Back home
           </Link>
@@ -67,20 +68,15 @@ export default function ProjectsClient() {
                 href={`/project/${project.slug}`}
                 className="card group h-full overflow-hidden p-0"
               >
-                <div className="relative h-[150px] overflow-hidden border-b-2 border-foreground" style={{ background: project.accent }}>
-                  <svg width="150" height="135" viewBox="0 0 20 18" aria-hidden="true" className="absolute -bottom-6 -right-4"><polygon points="11,1 19,16 3,16" fill="var(--color-foreground)" /><polygon points="7,4 13,16 1,16" fill="var(--color-background)" /></svg>
-                  <div className="absolute left-5 top-4 max-w-[11em] font-heading text-[34px] font-extrabold leading-none tracking-[-0.03em] text-white">
-                    {project.title.length > 16 ? project.title.split(" ")[0] : project.title}
-                  </div>
-                  {project.metric && (
-                    <span className="absolute bottom-4 left-5 rounded-full border-2 border-foreground bg-background px-3 py-1 text-[12.5px] font-bold">
-                      {project.metric}
-                    </span>
-                  )}
-                </div>
+                <ProjectVisual
+                  slug={project.slug}
+                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                  className="shrink-0 border-b-2 border-foreground"
+                />
                 <div className="flex flex-1 flex-col gap-3 p-6">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <span className="tag">{project.type}</span>
+                    {project.metric && <span className="tag tag-accent">{project.metric}</span>}
                     <span className="text-[13px] text-foreground/55">{project.year}</span>
                   </div>
                   <h3 className="m-0 text-[26px] leading-[1.05]">{project.title}</h3>

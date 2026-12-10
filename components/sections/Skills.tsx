@@ -2,6 +2,7 @@
 import { skillCategories } from "@/lib/data/skills";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { Marquee } from "@/components/shared/Marquee";
+import { IconTile } from "@/components/shared/IconTile";
 
 const marqueeTop = [
   "AI Agents", "LangGraph", "RAG", "OpenAI", "LangChain", "Vector Search",
@@ -20,7 +21,7 @@ export function Skills() {
         <Marquee items={marqueeBottom} direction="right" tone="accent-2" durationSec={48} />
       </div>
 
-      <div className="wrap border-t border-border" style={{ paddingBlock: "clamp(64px,8vw,112px)" }}>
+      <div className="wrap border-t border-border" style={{ paddingBlock: "clamp(48px,8vw,112px)" }}>
         <AnimatedSection className="max-w-xl mb-12">
           <p className="section-label mb-4">Stack</p>
           <h2 className="text-[clamp(34px,3.7vw,54px)] leading-[1.04] tracking-[-0.028em]">
@@ -32,7 +33,10 @@ export function Skills() {
           {skillCategories.map((group, i) => (
             <AnimatedSection key={group.name} delay={i * 0.07}>
               <div className="border-t-2 border-foreground pt-5">
-                <div className="font-heading text-[21px] font-bold mb-4">{group.name}</div>
+                <div className="mb-4 flex items-center gap-3">
+                  <IconTile icon={group.icon} />
+                  <div className="font-heading text-[21px] font-bold">{group.name}</div>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (
                     <span key={skill} className="tag tag-neutral">{skill}</span>

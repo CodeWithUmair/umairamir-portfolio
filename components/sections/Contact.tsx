@@ -69,7 +69,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="bg-foreground text-background">
-      <div className="wrap" style={{ paddingBlock: "clamp(72px,9vw,120px)" }}>
+      <div className="wrap" style={{ paddingBlock: "clamp(56px,9vw,120px)" }}>
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
           <AnimatedSection>
             <h2 className="m-0 text-[clamp(44px,8vw,96px)] leading-[0.96] tracking-[-0.04em] text-background">Got something stuck?</h2>
@@ -108,7 +108,7 @@ export function Contact() {
               onFocus={() => setFocused(true)}
               onBlur={() => setFocused(false)}
               onSubmit={handleSubmit}
-              className="flex flex-col gap-5 border-2 border-background bg-background p-8 text-foreground"
+              className="flex flex-col gap-5 border-2 border-background bg-background p-5 sm:p-8 text-foreground"
               style={{ borderRadius: "var(--radius-lg)", boxShadow: "6px 6px 0 0 var(--color-accent)" }}
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

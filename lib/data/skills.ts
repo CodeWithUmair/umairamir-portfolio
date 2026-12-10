@@ -1,12 +1,16 @@
 // lib/data/skills.ts
+import { Blocks, Bot, Cloud, Database, MonitorSmartphone, Server, type LucideIcon } from "lucide-react";
+
 export type SkillCategory = {
   name: string;
+  icon: LucideIcon;
   skills: string[];
 };
 
 export const skillCategories: SkillCategory[] = [
   {
     name: "AI and Agents",
+    icon: Bot,
     skills: [
       "OpenAI API",
       "LangChain",
@@ -21,6 +25,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     name: "Blockchain",
+    icon: Blocks,
     skills: [
       "Solidity",
       "Ethereum",
@@ -37,6 +42,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     name: "Frontend",
+    icon: MonitorSmartphone,
     skills: [
       "Next.js",
       "React",
@@ -59,6 +65,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     name: "Backend",
+    icon: Server,
     skills: [
       "Node.js",
       "Express.js",
@@ -74,10 +81,12 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     name: "Data",
+    icon: Database,
     skills: ["MongoDB", "PostgreSQL", "Redis", "Upstash Redis", "Mongoose", "SQL"],
   },
   {
     name: "Infrastructure",
+    icon: Cloud,
     skills: [
       "DigitalOcean",
       "Vercel",

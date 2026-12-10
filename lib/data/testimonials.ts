@@ -4,6 +4,8 @@ export type Testimonial = {
   name: string;
   role: string;
   initials: string;
+  /** The client's own photo, used with their permission, e.g. "/testimonials/name.webp". Initials show without it. */
+  photo?: string;
 };
 
 export const testimonials: Testimonial[] = [

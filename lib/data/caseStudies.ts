@@ -14,7 +14,6 @@ export type CaseStudy = {
   metrics: { value: string; label: string }[];
   stack: string[];
   highlights: string[];
-  image?: string;
 };
 
 export const caseStudies: CaseStudy[] = [

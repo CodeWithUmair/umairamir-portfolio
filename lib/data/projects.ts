@@ -16,8 +16,8 @@ export type Project = {
   /** Slug into lib/data/caseStudies.ts, when this project's story is told there. */
   caseStudySlug?: string;
   accent: string;
-  bgFrom: string;
-  bgTo: string;
+  /** Capture of the public site, saved as public/projects/<slug>.webp. Without it the project shows its ProjectArt illustration. */
+  shot?: { domain: string; alt: string };
   bgFromLight: string;
   bgToLight: string;
 };
@@ -38,8 +38,6 @@ export const projects: Project[] = [
     metric: "Live",
     metricLabel: "map of every truck and job, not a spreadsheet",
     accent: "#D84315",
-    bgFrom: "#1A0D00",
-    bgTo: "#2B1600",
     bgFromLight: "#FBE9E7",
     bgToLight: "#FFCCBC",
   },
@@ -57,13 +55,12 @@ export const projects: Project[] = [
     metric: "RAG",
     metricLabel: "pipeline: read the site, answer with sources",
     accent: "#5E35B1",
-    bgFrom: "#0F0A1A",
-    bgTo: "#1C1330",
     bgFromLight: "#EDE7F6",
     bgToLight: "#D1C4E9",
   },
   {
     slug: "eye-coin",
+    shot: { domain: "geteyecoin.com", alt: "Eye Coin page for buying EyeCoin tokens in packs" },
     title: "Eye Coin",
     description:
       "A rewards-token ecosystem for the eye-care industry. Partner clinics earn commissions for referrals, users buy and sell the token through a real fiat on-ramp (AlchemyPay), and a marketplace and match-based game keep people coming back. I owned the backend API integration and the system design end to end.",
@@ -76,8 +73,6 @@ export const projects: Project[] = [
     metric: "Live",
     metricLabel: "fiat-to-crypto on-ramp via AlchemyPay",
     accent: "#00ACC1",
-    bgFrom: "#00191C",
-    bgTo: "#002C30",
     bgFromLight: "#E0F7FA",
     bgToLight: "#B2EBF2",
   },
@@ -96,13 +91,12 @@ export const projects: Project[] = [
     metric: "100%",
     metricLabel: "of procurement off email",
     accent: "#0288D1",
-    bgFrom: "#0D1B2A",
-    bgTo: "#1A2E44",
     bgFromLight: "#E1F0FA",
     bgToLight: "#C8E3F5",
   },
   {
     slug: "imdivinity",
+    shot: { domain: "iamdivinity.io", alt: "IAMDIVINITY packages section with three membership options" },
     title: "IAMDivinity",
     description:
       "MLM platform with Authorize.net fiat payment integration, CIM-based subscription billing, smart contract rank distribution, and a dedicated staging environment on DigitalOcean.",
@@ -113,8 +107,6 @@ export const projects: Project[] = [
     group: "blockchain",
     problem: "Problem: card billing and on chain rewards, one system.",
     accent: "#7B52AB",
-    bgFrom: "#160D2A",
-    bgTo: "#2A1645",
     bgFromLight: "#EDE7F6",
     bgToLight: "#D8CCF0",
   },
@@ -133,13 +125,12 @@ export const projects: Project[] = [
     metric: "1 click",
     metricLabel: "commits into published posts",
     accent: "#558B2F",
-    bgFrom: "#0A1A0D",
-    bgTo: "#122010",
     bgFromLight: "#E8F5E9",
     bgToLight: "#D0EBD3",
   },
   {
     slug: "bit-stake-property-marketplace-dapp",
+    shot: { domain: "penthian.com", alt: "Penthian home page, a property marketplace for co-owning income-generating assets" },
     title: "BitStake RWA Platform",
     description:
       "Real-world asset tokenization on Ethereum. Investors buy fractional ownership of real estate properties via ERC-20 tokens. Includes admin workflows, campaign pages, and smart contract deployment.",
@@ -153,13 +144,12 @@ export const projects: Project[] = [
     metric: "3",
     metricLabel: "chains, three live platforms",
     accent: "#E65100",
-    bgFrom: "#1A1200",
-    bgTo: "#2A1E00",
     bgFromLight: "#FFF3E0",
     bgToLight: "#FFE0B2",
   },
   {
     slug: "decrypted-labs",
+    shot: { domain: "decryptedlabs.io", alt: "Decrypted Labs home page: AI and blockchain products for enterprise" },
     title: "Decrypted Labs",
     description:
       "Corporate website for a Web3 and AI dev company. Headless WordPress via WPGraphQL, full SEO pipeline (sitemaps, robots.txt, canonical URLs, H1 SSR), ISR, and restructured navigation dropdowns.",
@@ -170,8 +160,6 @@ export const projects: Project[] = [
     group: "web",
     problem: "Problem: a slow marketing site invisible to search.",
     accent: "#00838F",
-    bgFrom: "#001A1C",
-    bgTo: "#002B2E",
     bgFromLight: "#E0F7FA",
     bgToLight: "#B2EBF2",
   },
@@ -187,8 +175,6 @@ export const projects: Project[] = [
     group: "ai",
     problem: "Problem: notes pile up faster than anyone can organize them.",
     accent: "#00695C",
-    bgFrom: "#001A18",
-    bgTo: "#002825",
     bgFromLight: "#E0F2F1",
     bgToLight: "#B2DFDB",
   },
@@ -204,13 +190,12 @@ export const projects: Project[] = [
     group: "web",
     problem: "Problem: crypto traders had no dedicated place to compare notes in real time.",
     accent: "#AD1457",
-    bgFrom: "#1A001A",
-    bgTo: "#2A0025",
     bgFromLight: "#FCE4EC",
     bgToLight: "#F8BBD9",
   },
   {
     slug: "stable-pal",
+    shot: { domain: "stable-pal.vercel.app", alt: "StablePal home page with a form for sending stablecoin payments" },
     title: "StablePal",
     description:
       "Solana-powered payments platform for freelancers and gig workers. Send and receive stablecoins (USDT, USDC, DAI), set up recurring payments and invoices, and cash out to fiat — with a gasless relayer so users never need to hold crypto just to pay gas.",
@@ -221,8 +206,6 @@ export const projects: Project[] = [
     group: "blockchain",
     problem: "Problem: gig workers get paid in crypto but still need to spend like cash.",
     accent: "#2E7D32",
-    bgFrom: "#001A03",
-    bgTo: "#002808",
     bgFromLight: "#E8F5E9",
     bgToLight: "#C8E6C9",
   },
@@ -238,13 +221,12 @@ export const projects: Project[] = [
     group: "web",
     problem: "Problem: consistent posting took more manual effort than the content itself.",
     accent: "#6A1B9A",
-    bgFrom: "#1A001A",
-    bgTo: "#28002B",
     bgFromLight: "#F3E5F5",
     bgToLight: "#E1BEE7",
   },
   {
     slug: "degen-forest",
+    shot: { domain: "degenforest.com", alt: "Degen Forest landing page with its headline and NFT artwork" },
     title: "Degen Forest",
     description:
       "NFT collection minting platform with on-chain metadata, whitelist management, and animated landing page.",
@@ -255,8 +237,6 @@ export const projects: Project[] = [
     group: "blockchain",
     problem: "Problem: fair NFT launches need whitelist control the chain doesn't give for free.",
     accent: "#1B5E20",
-    bgFrom: "#001A0A",
-    bgTo: "#002812",
     bgFromLight: "#E8F5E9",
     bgToLight: "#C8E6C9",
   },
@@ -272,8 +252,6 @@ export const projects: Project[] = [
     group: "blockchain",
     problem: "Problem: mint day chaos without a reveal mechanic and a contract that holds up.",
     accent: "#01579B",
-    bgFrom: "#00101A",
-    bgTo: "#00182A",
     bgFromLight: "#E3F2FD",
     bgToLight: "#BBDEFB",
   },
@@ -289,8 +267,6 @@ export const projects: Project[] = [
     group: "blockchain",
     problem: "Problem: DeFi users had no simple way to turn spending into cashback.",
     accent: "#F57F17",
-    bgFrom: "#1A1000",
-    bgTo: "#281A00",
     bgFromLight: "#FFFDE7",
     bgToLight: "#FFF9C4",
   },
@@ -309,8 +285,6 @@ export const projects: Project[] = [
     metric: "2",
     metricLabel: "healthcare businesses running on one backend",
     accent: "#00897B",
-    bgFrom: "#00251A",
-    bgTo: "#003D2E",
     bgFromLight: "#E0F2F1",
     bgToLight: "#B2DFDB",
   },
@@ -326,8 +300,6 @@ export const projects: Project[] = [
     group: "blockchain",
     problem: "Problem: fees ate the economics of small investments.",
     accent: "#F0B90B",
-    bgFrom: "#1A1600",
-    bgTo: "#2B2400",
     bgFromLight: "#FFF8E1",
     bgToLight: "#FFECB3",
   },
@@ -343,11 +315,13 @@ export const projects: Project[] = [
     group: "blockchain",
     problem: "Problem: compliance rules the chain had to enforce.",
     accent: "#546E7A",
-    bgFrom: "#0D1417",
-    bgTo: "#16232A",
     bgFromLight: "#ECEFF1",
     bgToLight: "#CFD8DC",
   },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+
+/** The project whose picture illustrates a case study (case study slugs differ for some, e.g. "rwa"). */
+export const projectSlugForCaseStudy = (caseStudySlug: string) =>
+  projects.find((p) => p.caseStudySlug === caseStudySlug)?.slug ?? caseStudySlug;
