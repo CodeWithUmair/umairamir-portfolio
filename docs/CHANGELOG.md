@@ -4,6 +4,7 @@ Newest first. One entry per session that changes the repo; `git log` has the lin
 
 ## 2026-12-10
 
+- Linked the logo favicon (`/favicon.svg`) in the layout metadata; browser tabs had no icon.
 - Split project notes into `CLAUDE.md` (stable rules), `docs/HANDOFF.md`, this file and `docs/SKILLS.md`.
 - Rewrote the out-of-date `README.md`; added `.claude/` to `.gitignore`.
 

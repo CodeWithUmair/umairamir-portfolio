@@ -6,7 +6,7 @@ _Rewrite this file at the end of each session. History goes in `CHANGELOG.md`._
 
 ## Current state
 
-- The cream-first redesign, SEO work and engagement features (stuck picker, tilting work tiles, reactive mascot) are pushed and live. Last code commit: `69ecc2f`.
+- The cream-first redesign, SEO work and engagement features (stuck picker, tilting work tiles, reactive mascot) are pushed and live. Last code commit: `69ecc2f`, followed by a one-line fix that links the logo favicon.
 - Last checks: `npx tsc --noEmit` clean; `yarn lint` has one warning (unused `Script` import in `app/layout.tsx`); no horizontal overflow on `/`, `/projects`, `/about` at 320/390/768/1280.
 - Design mockups: Claude Design artifact "Umair Amir Portfolio: Hero Directions" (homepage + 4 inner pages). The mocks have orange headers; the real site is cream first and the site wins.
 

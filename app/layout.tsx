@@ -37,6 +37,7 @@ export const metadata: Metadata = {
   description:
     "Full-stack developer specializing in MERN, Web3, and AI integrations. Building production-grade apps for clients worldwide. Based in Pakistan.",
   metadataBase: new URL(SITE_URL),
+  icons: { icon: "/favicon.svg" },
   // "./" resolves against each page's own path, so every route gets a self-referencing canonical.
   alternates: { canonical: "./" },
   keywords: ["Full-Stack Developer", "MERN Stack", "Web3 Developer", "Next.js", "React", "Node.js", "Blockchain", "Pakistan"],
