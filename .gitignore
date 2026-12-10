@@ -39,3 +39,6 @@ next-env.d.ts
 # Codebase dumps (can contain secrets — never commit)
 codebase.md
 generate-codebase.cjs
+
+# Local agent tooling (installed per machine, see docs/SKILLS.md)
+.claude/
